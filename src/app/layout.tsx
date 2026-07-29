@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
-import { profile } from "@/data/profile";
+import { education, profile } from "@/data/profile";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -23,7 +24,8 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://thanapon.dev"),
+  metadataBase: new URL(siteUrl),
+  alternates: { canonical: "/" },
   title: {
     default: `${profile.name} — ${profile.role}`,
     template: `%s | ${profile.name}`,
@@ -62,10 +64,50 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
+/** Person schema, so search engines can attribute the work to a real profile. */
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  jobTitle: profile.role,
+  description: profile.summary,
+  email: `mailto:${profile.email}`,
+  telephone: profile.phone,
+  url: siteUrl,
+  image: `${siteUrl}${profile.avatar}`,
+  sameAs: [profile.github],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Nakhon Ratchasima",
+    addressCountry: "TH",
+  },
+  alumniOf: education.map((item) => ({
+    "@type": "EducationalOrganization",
+    name: item.school,
+  })),
+  knowsAbout: [
+    "Node.js",
+    "TypeScript",
+    "Express.js",
+    "REST API design",
+    "MySQL",
+    "PostgreSQL",
+    "MongoDB",
+    "Docker",
+    "AWS",
+    "CI/CD",
+  ],
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}>
       <body className="bg-background text-ink antialiased">
+        <script
+          type="application/ld+json"
+          // Serialized from a local literal — no user input reaches this string.
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>

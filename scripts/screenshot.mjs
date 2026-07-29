@@ -21,7 +21,12 @@ import { chromium } from "playwright";
 const url = process.argv[2] ?? "http://localhost:3000";
 const outDir = process.argv[3] ?? "./.preview";
 
-const VIEWPORT = { width: 1280, height: 800 };
+// Overridable so the same checks can run against a phone-sized viewport.
+const VIEWPORT = {
+  width: Number(process.env.VW ?? 1280),
+  height: Number(process.env.VH ?? 800),
+};
+const TOUCH = process.env.TOUCH === "1";
 
 const POINTER_STOPS = [
   { name: "center", x: 0.5, y: 0.5 },
@@ -57,6 +62,8 @@ const collectLogs = (page) => {
 const visualContext = await browser.newContext({
   viewport: VIEWPORT,
   deviceScaleFactor: 1,
+  hasTouch: TOUCH,
+  isMobile: TOUCH,
   reducedMotion: "no-preference",
 });
 const page = await visualContext.newPage();
@@ -115,6 +122,8 @@ await visualContext.close();
 const uiContext = await browser.newContext({
   viewport: VIEWPORT,
   deviceScaleFactor: 1,
+  hasTouch: TOUCH,
+  isMobile: TOUCH,
   reducedMotion: "reduce",
 });
 const ui = await uiContext.newPage();
