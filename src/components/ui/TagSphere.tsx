@@ -55,6 +55,7 @@ export function TagSphere({ items, className }: TagSphereProps) {
 
     let radius = 0;
     let frame = 0;
+    let running = false;
     let last = performance.now();
 
     const measure = () => {
@@ -109,7 +110,21 @@ export function TagSphere({ items, className }: TagSphereProps) {
         node.style.filter = depth < 0.45 ? `blur(${((0.45 - depth) * 3).toFixed(2)}px)` : "none";
       }
 
+      if (running) frame = requestAnimationFrame(render);
+    };
+
+    // 24 style writes per frame are cheap, but not when the sphere is three
+    // screens away and the user is reading something else.
+    const start = () => {
+      if (running) return;
+      running = true;
+      last = performance.now();
       frame = requestAnimationFrame(render);
+    };
+
+    const stop = () => {
+      running = false;
+      cancelAnimationFrame(frame);
     };
 
     const onPointerDown = (event: PointerEvent) => {
@@ -162,15 +177,21 @@ export function TagSphere({ items, className }: TagSphereProps) {
     const resizeObserver = new ResizeObserver(measure);
     resizeObserver.observe(container);
 
+    const visibility = new IntersectionObserver(
+      ([entry]) => (entry.isIntersecting ? start() : stop()),
+      { rootMargin: "150px" },
+    );
+    visibility.observe(container);
+
     container.addEventListener("pointerdown", onPointerDown);
     container.addEventListener("pointermove", onPointerMove);
     container.addEventListener("pointerup", endDrag);
     container.addEventListener("pointercancel", endDrag);
     container.addEventListener("pointerleave", onPointerLeave);
-    frame = requestAnimationFrame(render);
 
     return () => {
-      cancelAnimationFrame(frame);
+      stop();
+      visibility.disconnect();
       resizeObserver.disconnect();
       container.removeEventListener("pointerdown", onPointerDown);
       container.removeEventListener("pointermove", onPointerMove);

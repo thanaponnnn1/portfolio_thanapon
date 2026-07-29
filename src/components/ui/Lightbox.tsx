@@ -39,7 +39,7 @@ export function Lightbox({ open, onClose, src, alt, caption }: LightboxProps) {
           role="dialog"
           aria-modal="true"
           aria-label={alt}
-          className="fixed inset-0 z-[200] flex items-center justify-center bg-base/90 p-6 backdrop-blur-md"
+          className="fixed inset-0 z-[200] flex items-center justify-center bg-background/90 p-6 backdrop-blur-md"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -57,7 +57,7 @@ export function Lightbox({ open, onClose, src, alt, caption }: LightboxProps) {
             {/* `fill` + object-contain: gallery images are a mix of portrait
                 certificates and landscape screenshots, so hard-coding intrinsic
                 dimensions would letterbox or crop half of them. */}
-            <div className="relative h-[78vh] w-full overflow-hidden rounded-xl border border-line bg-base/60">
+            <div className="relative h-[78vh] w-full overflow-hidden rounded-xl border border-line bg-background/60">
               <Image
                 src={src}
                 alt={alt}

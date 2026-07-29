@@ -16,8 +16,16 @@ export function Effects() {
   return (
     <EffectComposer multisampling={0}>
       {/* A high threshold is the whole game here: with additive particles, a low
-          one blooms the entire frame to white instead of just the bright cores. */}
-      <Bloom intensity={0.55} luminanceThreshold={0.62} luminanceSmoothing={0.28} mipmapBlur radius={0.6} />
+          one blooms the entire frame to white instead of just the bright cores.
+          Half-resolution: bloom is a blur, so the downscale is free visually. */}
+      <Bloom
+        intensity={0.6}
+        luminanceThreshold={0.62}
+        luminanceSmoothing={0.28}
+        mipmapBlur
+        radius={0.6}
+        resolutionScale={0.5}
+      />
       <ChromaticAberration
         blendFunction={BlendFunction.NORMAL}
         offset={aberrationOffset}

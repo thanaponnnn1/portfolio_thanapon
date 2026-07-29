@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { useDeviceTier } from "@/hooks/useDeviceTier";
+import { useInView } from "@/hooks/useInView";
 import { cn } from "@/lib/utils";
 
 // WebGL never runs on the server, and keeping three.js out of the initial
@@ -13,11 +14,13 @@ const HeroScene = dynamic(() => import("./HeroScene").then((m) => m.HeroScene), 
 });
 
 /**
- * Decides whether the WebGL hero runs at all, and cross-fades it in over the
- * CSS gradient fallback so there is never a black flash on first paint.
+ * Decides whether the WebGL hero runs at all, cross-fades it in over the CSS
+ * gradient fallback, and — importantly for the rest of the page — stops it
+ * rendering the moment the hero scrolls away.
  */
 export function HeroCanvas({ className }: { className?: string }) {
   const { tier, reducedMotion, ready } = useDeviceTier();
+  const { ref, inView } = useInView<HTMLDivElement>("150px");
   const [sceneReady, setSceneReady] = useState(false);
 
   // Static gradient only — honouring the OS setting beats any visual flourish.
@@ -25,6 +28,7 @@ export function HeroCanvas({ className }: { className?: string }) {
 
   return (
     <div
+      ref={ref}
       aria-hidden
       className={cn(
         "absolute inset-0 transition-opacity duration-1000 ease-out",
@@ -32,7 +36,7 @@ export function HeroCanvas({ className }: { className?: string }) {
         className,
       )}
     >
-      <HeroScene quality={tier} onReady={() => setSceneReady(true)} />
+      <HeroScene quality={tier} active={inView} onReady={() => setSceneReady(true)} />
     </div>
   );
 }

@@ -41,10 +41,13 @@ export const backdropFragmentShader = /* glsl */ `
     );
   }
 
+  // 3 octaves, not 5. This runs for every pixel on screen every frame; the two
+  // extra octaves cost ~40% of the shader's time and are invisible under a
+  // gradient this soft.
   float fbm(vec2 p) {
     float value = 0.0;
     float amplitude = 0.5;
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < 3; i++) {
       value += amplitude * noise(p);
       p *= 2.02;
       amplitude *= 0.5;
@@ -64,7 +67,9 @@ export const backdropFragmentShader = /* glsl */ `
     vec2 wellB = vec2(0.42, -0.26) * aspect + vec2(cos(t * 0.8) * 0.10, sin(t * 1.1) * 0.08);
 
     float cloud = fbm(p * 1.9 + vec2(t, -t * 0.6));
-    float cloud2 = fbm(p * 3.4 - vec2(t * 0.7, t * 0.4));
+    // Second well gets a single noise octave rather than another fbm — it only
+    // needs to break up the falloff, not carry detail.
+    float cloud2 = noise(p * 3.4 - vec2(t * 0.7, t * 0.4));
 
     // Tight falloff and a low ceiling. This layer is atmosphere, not lighting:
     // the particles are the only thing allowed to reach bloom threshold, and

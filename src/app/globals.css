@@ -2,8 +2,11 @@
 
 /* ─── Design tokens ─────────────────────────────────────────────── */
 @theme {
-  --color-base: #05060a;
-  --color-base-2: #080b12;
+  /* Named "background", not "base": a `--color-base` token makes Tailwind treat
+     `text-base` as a colour utility, which silently overrides the built-in
+     font-size of the same name and paints text the page-background colour. */
+  --color-background: #05060a;
+  --color-surface: #080b12;
   --color-panel: #0c1017;
   --color-panel-2: #121821;
   --color-line: #1b2430;
@@ -35,7 +38,7 @@
   }
 
   body {
-    background-color: var(--color-base);
+    background-color: var(--color-background);
     color: var(--color-ink);
     font-family: var(--font-sans);
     overflow-x: hidden;
@@ -53,7 +56,7 @@
     width: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: var(--color-base);
+    background: var(--color-background);
   }
   ::-webkit-scrollbar-thumb {
     background: var(--color-line);
@@ -109,15 +112,6 @@ html.lenis body {
     linear-gradient(to right, color-mix(in oklab, var(--color-line) 60%, transparent) 1px, transparent 1px),
     linear-gradient(to bottom, color-mix(in oklab, var(--color-line) 60%, transparent) 1px, transparent 1px);
   background-size: 64px 64px;
-}
-
-/* ─── Custom cursor ─────────────────────────────────────────────── */
-/* Only hide the native cursor on devices that actually have one. */
-@media (hover: hover) and (pointer: fine) {
-  body[data-custom-cursor="on"],
-  body[data-custom-cursor="on"] * {
-    cursor: none !important;
-  }
 }
 
 /* ─── Reduced motion ────────────────────────────────────────────── */

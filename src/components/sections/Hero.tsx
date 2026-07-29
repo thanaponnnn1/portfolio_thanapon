@@ -27,7 +27,7 @@ export function Hero() {
         <HeroCanvas />
 
         {/* Sits above the canvas so the hero dissolves into the page below. */}
-        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-base via-base/70 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-background via-background/70 to-transparent" />
       </div>
 
       <div className="mx-auto w-full max-w-6xl px-6 py-28">
@@ -87,7 +87,7 @@ export function Hero() {
           <Magnetic>
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-display text-sm font-semibold text-base transition-shadow hover:shadow-[0_0_36px_-6px_var(--color-accent)]"
+              className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-display text-sm font-semibold text-background transition-shadow hover:shadow-[0_0_36px_-6px_var(--color-accent)]"
             >
               View Projects
             </a>

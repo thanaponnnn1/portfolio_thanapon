@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
-import { Cursor } from "@/components/ui/Cursor";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
 import { profile } from "@/data/profile";
 import "./globals.css";
@@ -66,11 +65,8 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="bg-base text-ink antialiased">
-        <SmoothScroll>
-          <Cursor />
-          {children}
-        </SmoothScroll>
+      <body className="bg-background text-ink antialiased">
+        <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
   );

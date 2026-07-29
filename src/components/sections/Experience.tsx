@@ -87,7 +87,7 @@ export function Experience() {
                 <span
                   data-timeline-marker
                   aria-hidden
-                  className="group absolute -left-8 top-1.5 grid size-[9px] place-items-center rounded-full border border-line bg-base transition-all duration-500 data-[active=true]:border-accent data-[active=true]:bg-accent data-[active=true]:shadow-[0_0_18px_-2px_var(--color-accent)] sm:-left-12"
+                  className="group absolute -left-8 top-1.5 grid size-[9px] place-items-center rounded-full border border-line bg-background transition-all duration-500 data-[active=true]:border-accent data-[active=true]:bg-accent data-[active=true]:shadow-[0_0_18px_-2px_var(--color-accent)] sm:-left-12"
                 />
 
                 <Reveal>
@@ -126,7 +126,7 @@ export function Experience() {
                       {job.tech.map((tech) => (
                         <li
                           key={tech}
-                          className="rounded-md border border-line bg-base/60 px-2.5 py-1 font-mono text-[11px] text-ink-dim"
+                          className="rounded-md border border-line bg-background/60 px-2.5 py-1 font-mono text-[11px] text-ink-dim"
                         >
                           {tech}
                         </li>
@@ -143,7 +143,7 @@ export function Experience() {
                             caption: `${job.certificate!.issuer} — signed by ${job.certificate!.signedBy}`,
                           })
                         }
-                        className="group mt-7 flex w-full items-center gap-4 rounded-xl border border-line bg-base/50 p-3 text-left transition-colors hover:border-accent/50"
+                        className="group mt-7 flex w-full items-center gap-4 rounded-xl border border-line bg-background/50 p-3 text-left transition-colors hover:border-accent/50"
                       >
                         <Image
                           src={job.certificate.image}
