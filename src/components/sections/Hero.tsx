@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import { HeroCanvas } from "@/components/three/HeroCanvas";
 import { Magnetic } from "@/components/ui/MagneticButton";
 import { profile, stats } from "@/data/profile";
 
@@ -16,12 +17,17 @@ const rise = {
 export function Hero() {
   return (
     <section id="top" className="relative flex min-h-svh items-center overflow-hidden">
-      {/* Placeholder backdrop — replaced by the WebGL scene in phase 2 */}
       <div aria-hidden className="absolute inset-0 -z-10">
+        {/* CSS fallback: paints instantly, stays put for reduced-motion users,
+            and is what the WebGL scene cross-fades over once it is ready. */}
         <div className="absolute inset-0 bg-grid opacity-[0.35] [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_75%)]" />
         <div className="absolute left-1/2 top-1/3 h-[38rem] w-[38rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/12 blur-[130px]" />
         <div className="absolute right-[12%] top-[22%] h-80 w-80 rounded-full bg-accent-2/12 blur-[110px]" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-base to-transparent" />
+
+        <HeroCanvas />
+
+        {/* Sits above the canvas so the hero dissolves into the page below. */}
+        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-base via-base/70 to-transparent" />
       </div>
 
       <div className="mx-auto w-full max-w-6xl px-6 py-28">

@@ -12,24 +12,41 @@ export type PointerState = {
 };
 
 /**
- * Tracks the pointer in a ref instead of state: reading it inside a rAF/useFrame
- * loop must not trigger a React re-render on every mouse move.
+ * One module-level pointer state shared by every consumer, with a single
+ * window listener ref-counted across mounts. The camera rig, the backdrop
+ * shader, the grid and the particles all read this same object each frame;
+ * giving each its own listener would mean four handlers per mouse move.
+ */
+const shared: PointerState = { x: 0, y: 0, nx: 0, ny: 0 };
+let subscribers = 0;
+
+function handlePointerMove(event: PointerEvent) {
+  const { innerWidth: w, innerHeight: h } = window;
+  shared.x = event.clientX;
+  shared.y = event.clientY;
+  shared.nx = (event.clientX / w) * 2 - 1;
+  shared.ny = -((event.clientY / h) * 2 - 1);
+}
+
+/**
+ * Returns a ref to the shared pointer state. Deliberately not React state:
+ * reading it inside a rAF/useFrame loop must not re-render on every move.
  */
 export function useMousePosition() {
-  const pointer = useRef<PointerState>({ x: 0, y: 0, nx: 0, ny: 0 });
+  const ref = useRef<PointerState>(shared);
 
   useEffect(() => {
-    const handle = (event: PointerEvent) => {
-      const { innerWidth: w, innerHeight: h } = window;
-      pointer.current.x = event.clientX;
-      pointer.current.y = event.clientY;
-      pointer.current.nx = (event.clientX / w) * 2 - 1;
-      pointer.current.ny = -((event.clientY / h) * 2 - 1);
+    subscribers += 1;
+    if (subscribers === 1) {
+      window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    }
+    return () => {
+      subscribers -= 1;
+      if (subscribers === 0) {
+        window.removeEventListener("pointermove", handlePointerMove);
+      }
     };
-
-    window.addEventListener("pointermove", handle, { passive: true });
-    return () => window.removeEventListener("pointermove", handle);
   }, []);
 
-  return pointer;
+  return ref;
 }
