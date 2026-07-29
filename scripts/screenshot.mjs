@@ -82,10 +82,31 @@ for (const stop of POINTER_STOPS) {
 // on real intersection changes, and Lenis hijacks programmatic scrollTo anyway.
 // A fullPage capture would show every section still at opacity 0.
 await page.mouse.move(VIEWPORT.width / 2, VIEWPORT.height / 2, { steps: 10 });
-for (let i = 1; i <= 3; i++) {
-  await page.mouse.wheel(0, VIEWPORT.height * 0.9);
-  await page.waitForTimeout(1600); // smooth scroll + reveal transition
-  await page.screenshot({ path: `${outDir}/scroll-${i}.png`, timeout: SHOT_TIMEOUT });
+const SCROLL_STEPS = Number(process.env.SCROLL_STEPS ?? 10);
+for (let i = 1; i <= SCROLL_STEPS; i++) {
+  await page.mouse.wheel(0, VIEWPORT.height * 0.85);
+  // Lenis eases for ~1.1s; shooting earlier catches the page mid-glide and the
+  // fixed header lands in the wrong place.
+  await page.waitForTimeout(2200);
+  await page.screenshot({ path: `${outDir}/scroll-${String(i).padStart(2, "0")}.png`, timeout: SHOT_TIMEOUT });
+}
+
+// Overlay check: the certificate viewer is the only modal wired up so far.
+let lightbox = "not-found";
+const certButton = page.locator("button", { hasText: "Research Assistant Certification" }).first();
+if (await certButton.count()) {
+  await certButton.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(1200);
+  await certButton.click();
+  // The dialog mounts its <Image> on open, so the optimizer round-trip starts
+  // here; shooting too early captures an empty frame.
+  await page.waitForTimeout(3000);
+  const dialog = page.locator("[role=dialog]");
+  lightbox = (await dialog.count()) ? "opened" : "click-did-nothing";
+  await page.screenshot({ path: `${outDir}/lightbox.png`, timeout: SHOT_TIMEOUT });
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(600);
+  if ((await dialog.count()) === 0) lightbox += "+closes-on-escape";
 }
 
 const revealed = await page.evaluate(() =>
@@ -99,6 +120,7 @@ const report = {
   url,
   gpu,
   revealed,
+  lightbox,
   errors: logs.filter((l) => l.type === "error" || l.type === "pageerror"),
   warnings: logs.filter((l) => l.type === "warning"),
   shaderLogs: logs.filter((l) => /shader|program|glsl|three\./i.test(l.text)),
