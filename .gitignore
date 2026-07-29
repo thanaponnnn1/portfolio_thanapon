@@ -33,6 +33,5 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 
-# local visual-check output
-.preview/
-.preview-prod/
+# local visual-check output (screenshot.mjs / perf.mjs write here)
+.preview*/
