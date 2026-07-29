@@ -9,7 +9,8 @@ export type Project = {
   summary: string;
   highlights: string[];
   tech: string[];
-  cover: string;
+  /** null when no screenshot exists — the card renders a generated panel instead. */
+  cover: string | null;
   gallery: string[];
   links: { github?: string; live?: string };
   featured: boolean;
@@ -140,7 +141,7 @@ export const projects: Project[] = [
       "Hardened security with secure cookie configuration, password strength validation and auth middleware.",
     ],
     tech: ["MongoDB", "Express.js", "React", "Node.js", "JWT", "bcrypt", "Zustand", "Mailtrap"],
-    cover: "/images/ecommerce-success.png",
+    cover: null,
     gallery: [],
     links: { github: "https://github.com/thanaponnnn1/auth-tutorial" },
     featured: false,
