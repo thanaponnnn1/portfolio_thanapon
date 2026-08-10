@@ -34,7 +34,7 @@ export function Projects() {
         <SectionHeading
           index={4}
           title="Projects"
-          subtitle="Twelve builds across backend services, mobile, delivery pipelines and computer vision."
+          subtitle="Thirteen builds across backend services, mobile, delivery pipelines and computer vision."
         />
 
         <Reveal>

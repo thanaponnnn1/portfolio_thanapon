@@ -10,7 +10,7 @@ export const skillGroups: SkillGroup[] = [
     key: "backend",
     title: "Backend",
     accent: "cyan",
-    items: ["Node.js", "Express.js", "NestJS", "TypeScript", "REST API"],
+    items: ["Node.js", "Express.js", "NestJS", "TypeScript", "Rust", "Axum", "REST API"],
   },
   {
     key: "database",
@@ -40,7 +40,7 @@ export const skillGroups: SkillGroup[] = [
     key: "frontend",
     title: "Frontend",
     accent: "emerald",
-    items: ["React", "Next.js", "Tailwind CSS"],
+    items: ["React", "Next.js", "Angular", "Tailwind CSS"],
   },
   {
     key: "mobile",
@@ -71,6 +71,9 @@ export const techOrbit = [
   { label: "TypeScript", weight: 1 },
   { label: "Express", weight: 0.9 },
   { label: "NestJS", weight: 0.9 },
+  { label: "Rust", weight: 0.8 },
+  { label: "Axum", weight: 0.65 },
+  { label: "Angular", weight: 0.7 },
   { label: "REST API", weight: 0.8 },
   { label: "MySQL", weight: 0.9 },
   { label: "PostgreSQL", weight: 0.85 },

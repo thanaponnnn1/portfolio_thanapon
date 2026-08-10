@@ -16,7 +16,7 @@ export const profile = {
 } as const;
 
 export const stats = [
-  { value: 12, suffix: "", label: "Projects Shipped" },
+  { value: 13, suffix: "", label: "Projects Shipped" },
   { value: 2, suffix: "", label: "Companies" },
   { value: 4, suffix: "", label: "Databases Used" },
   { value: 3, suffix: "", label: "Years Coding" },
