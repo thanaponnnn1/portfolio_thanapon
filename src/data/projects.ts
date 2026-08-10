@@ -1,4 +1,4 @@
-export type ProjectCategory = "backend" | "devops" | "ai";
+export type ProjectCategory = "backend" | "devops" | "ai" | "mobile";
 
 export type Project = {
   slug: string;
@@ -19,11 +19,53 @@ export type Project = {
 export const categories: { key: ProjectCategory | "all"; label: string }[] = [
   { key: "all", label: "All" },
   { key: "backend", label: "Backend & Full-Stack" },
+  { key: "mobile", label: "Mobile" },
   { key: "devops", label: "DevOps" },
   { key: "ai", label: "AI / Computer Vision" },
 ];
 
 export const projects: Project[] = [
+  {
+    slug: "coffee-mobile-app",
+    title: "Coffee Ordering & Rewards App",
+    subtitle: "Thai-first coffee shop app built with Expo and React Native",
+    category: "mobile",
+    year: "2026",
+    summary:
+      "A native coffee shop app covering the full customer loop — browse the menu, collect stars, and redeem rewards — with a Thai-first interface and on-device rendered drink artwork.",
+    highlights: [
+      "Built a cross-platform mobile app with Expo and React Native using Expo Router file-based navigation and a custom tab bar with a floating QR action.",
+      "Implemented a star-based loyalty system: tier status, an animated progress ring toward the next free drink, and a redemption catalogue tiered at 25, 50 and 100 stars.",
+      "Built menu browsing with horizontal category tabs, search, bilingual Thai/English item names, and merchandising badges for signature and best-selling drinks.",
+      "Rendered drink artwork on-device with React Native Skia and SVG instead of shipping bitmap assets, keeping every cup crisp at any screen density.",
+      "Animated screen transitions and the rewards ring with Reanimated and Lottie, backed by haptic feedback on key actions.",
+      "Managed server state with TanStack Query and client state with Zustand, persisting the session through Expo SecureStore.",
+      "Designed a Thai-first type system pairing Noto Sans Thai with Sora so Thai and Latin text share a baseline.",
+    ],
+    tech: [
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "Expo Router",
+      "Reanimated",
+      "React Native Skia",
+      "three.js",
+      "React Three Fiber",
+      "TanStack Query",
+      "Zustand",
+      "Lottie",
+    ],
+    cover: "/images/coffee-app-home.png",
+    gallery: [
+      "/images/coffee-app-home.png",
+      "/images/coffee-app-menu-hot.png",
+      "/images/coffee-app-menu-frappuccino.png",
+      "/images/coffee-app-rewards.png",
+      "/images/coffee-app-account.png",
+    ],
+    links: { github: "https://github.com/thanaponnnn1/coffee_mobile_app" },
+    featured: true,
+  },
   {
     slug: "ecommerce-store",
     title: "E-Commerce Store & Admin Dashboard",

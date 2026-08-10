@@ -8,12 +8,14 @@ import type { Project } from "@/data/projects";
 
 const categoryLabel: Record<Project["category"], string> = {
   backend: "Backend",
+  mobile: "Mobile",
   devops: "DevOps",
   ai: "AI / CV",
 };
 
 const categoryTone: Record<Project["category"], string> = {
   backend: "border-accent/40 bg-accent/10 text-accent",
+  mobile: "border-accent-4/40 bg-accent-4/10 text-accent-4",
   devops: "border-accent-2/40 bg-accent-2/10 text-accent-2",
   ai: "border-accent-3/40 bg-accent-3/10 text-accent-3",
 };
@@ -48,6 +50,9 @@ export function ProjectCard({ project, onOpen }: { project: Project; onOpen: () 
           )}
 
           <div className="absolute inset-0 bg-gradient-to-t from-panel via-panel/20 to-transparent" />
+          {/* Scrim under the badges: every screenshot has busy chrome along its
+              top edge — a browser toolbar, or a phone status bar. */}
+          <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-background/75 to-transparent" />
 
           <span
             className={`absolute left-3 top-3 rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider ${categoryTone[project.category]}`}

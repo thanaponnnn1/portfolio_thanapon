@@ -43,6 +43,12 @@ export const skillGroups: SkillGroup[] = [
     items: ["React", "Next.js", "Tailwind CSS"],
   },
   {
+    key: "mobile",
+    title: "Mobile",
+    accent: "cyan",
+    items: ["React Native", "Expo", "Expo Router", "Reanimated"],
+  },
+  {
     key: "testing",
     title: "Testing & Docs",
     accent: "cyan",
@@ -81,6 +87,8 @@ export const techOrbit = [
   { label: "Linux", weight: 0.7 },
   { label: "React", weight: 0.85 },
   { label: "Next.js", weight: 0.85 },
+  { label: "React Native", weight: 0.8 },
+  { label: "Expo", weight: 0.75 },
   { label: "Tailwind", weight: 0.7 },
   { label: "Jest", weight: 0.65 },
   { label: "Swagger", weight: 0.6 },

@@ -47,7 +47,7 @@ All copy lives in [`src/data/`](src/data) — no component needs touching.
 | `profile.ts` | Name, role, summary, contact details, stats, education |
 | `skills.ts` | Skill groups, and the labels orbiting the 3D tech sphere |
 | `experience.ts` | Jobs, bullet points, the NT certificate |
-| `projects.ts` | All ten projects: category, gallery, links, highlights |
+| `projects.ts` | All eleven projects: category, gallery, links, highlights |
 | `certificates.ts` | Certificates and the tutoring activity |
 
 Screenshots live in `public/images/` with semantic filenames

@@ -30,7 +30,10 @@ function Gallery({
         type="button"
         onClick={() => onZoom(images[activeImage])}
         aria-label="View full size"
-        className="relative block aspect-16/9 w-full overflow-hidden bg-surface"
+        // Height-based rather than a fixed aspect: the gallery mixes landscape
+        // desktop captures with portrait phone screenshots, and a 16/9 frame
+        // left the portrait ones floating in dead space.
+        className="relative block h-[46vh] w-full overflow-hidden bg-surface sm:h-[56vh]"
       >
         <Image
           src={images[activeImage]}
