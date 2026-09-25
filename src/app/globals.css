@@ -5,6 +5,9 @@
   /* Named "background", not "base": a `--color-base` token makes Tailwind treat
      `text-base` as a colour utility, which silently overrides the built-in
      font-size of the same name and paints text the page-background colour. */
+  /* TODO(Task 2): replace with the light-theme tokens for the Thai sales
+     site. These are the same dark values as .theme-cyber below only so the
+     root page still builds until then. */
   --color-background: #05060a;
   --color-surface: #080b12;
   --color-panel: #0c1017;
@@ -25,6 +28,29 @@
   --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", monospace;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* The /cv page keeps the original Dark Cyber look. Tailwind utilities read
+   these as CSS variables, so re-declaring them on a wrapper re-themes every
+   component inside it without touching the components. */
+.theme-cyber {
+  --color-background: #05060a;
+  --color-surface: #080b12;
+  --color-panel: #0c1017;
+  --color-panel-2: #121821;
+  --color-line: #1b2430;
+  --color-accent: #22d3ee;
+  --color-accent-2: #a78bfa;
+  --color-accent-3: #34d399;
+  --color-accent-4: #f5a524;
+  --color-ink: #e6edf3;
+  --color-ink-dim: #8b98a9;
+  --color-ink-faint: #55606e;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", monospace;
+  line-height: 1.5;
+  color-scheme: dark;
 }
 
 /* ─── Base ──────────────────────────────────────────────────────── */

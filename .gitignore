@@ -35,3 +35,7 @@ yarn-error.log*
 
 # local visual-check output (screenshot.mjs / perf.mjs write here)
 .preview*/
+
+# test tooling
+/test-results/
+/playwright-report/

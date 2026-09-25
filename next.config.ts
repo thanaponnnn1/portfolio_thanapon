@@ -10,6 +10,13 @@ const nextConfig: NextConfig = {
   },
   // three.js ships untranspiled ESM examples; keep the transpile hint explicit.
   transpilePackages: ["three"],
+  async headers() {
+    const noindex = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
+    return [
+      { source: "/cv", headers: noindex },
+      { source: "/cv/:path*", headers: noindex },
+    ];
+  },
 };
 
 export default nextConfig;
