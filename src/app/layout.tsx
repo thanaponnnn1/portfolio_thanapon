@@ -1,53 +1,31 @@
 import type { Metadata, Viewport } from "next";
-import { profile } from "@/data/profile";
+import { Noto_Sans_Thai } from "next/font/google";
+import { business } from "@/data/business";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
+// Variable font: every weight in one file, which matters for mobile LCP.
+const notoThai = Noto_Sans_Thai({ subsets: ["thai", "latin"], variable: "--font-noto-thai", display: "swap" });
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  alternates: { canonical: "/" },
   title: {
-    default: `${profile.name} — ${profile.role}`,
-    template: `%s | ${profile.name}`,
+    default: `รับทำเว็บคลินิกและระบบนัดหมาย LINE โคราช | ${business.brand}`,
+    template: `%s | ${business.brand}`,
   },
-  description: profile.summary,
-  keywords: [
-    "Thanapon Jianjoho",
-    "Backend Developer",
-    "Node.js",
-    "TypeScript",
-    "Express.js",
-    "REST API",
-    "Docker",
-    "AWS",
-    "Portfolio",
-  ],
-  authors: [{ name: profile.name, url: profile.github }],
-  creator: profile.name,
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    title: `${profile.name} — ${profile.role}`,
-    description: profile.summary,
-    siteName: `${profile.name} Portfolio`,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${profile.name} — ${profile.role}`,
-    description: profile.summary,
-  },
+  description:
+    "ทำเว็บไซต์และระบบนัดหมายให้คลินิกและร้านค้าในโคราช คนไข้จองเองได้ ระบบเตือนนัดผ่าน LINE เจ้าของเห็นตัวเลขทั้งร้านในหน้าเดียว",
+  openGraph: { type: "website", locale: "th_TH", siteName: business.brand },
+  twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = {
-  themeColor: "#05060a",
-  colorScheme: "dark",
-};
+export const viewport: Viewport = { themeColor: "#fbfaf7", colorScheme: "light" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="th">
-      <body className="bg-background text-ink antialiased">{children}</body>
+    <html lang="th" className={notoThai.variable}>
+      <body className="bg-background font-sans text-ink antialiased">{children}</body>
     </html>
   );
 }

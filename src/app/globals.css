@@ -5,27 +5,30 @@
   /* Named "background", not "base": a `--color-base` token makes Tailwind treat
      `text-base` as a colour utility, which silently overrides the built-in
      font-size of the same name and paints text the page-background colour. */
-  /* TODO(Task 2): replace with the light-theme tokens for the Thai sales
-     site. These are the same dark values as .theme-cyber below only so the
-     root page still builds until then. */
-  --color-background: #05060a;
-  --color-surface: #080b12;
-  --color-panel: #0c1017;
-  --color-panel-2: #121821;
-  --color-line: #1b2430;
+  /* Light sales theme. Contrast checked against --color-background:
+     ink 16:1, ink-dim 8:1, ink-faint 4.8:1, accent 7.2:1. The CTA uses
+     dark ink on LINE green: white on #06c755 is only 2.3:1 and fails AA. */
+  --color-background: #fbfaf7;
+  --color-surface: #ffffff;
+  --color-panel: #f3f1ec;
+  --color-panel-2: #ebe8e1;
+  --color-line: #e2ded5;
 
-  --color-accent: #22d3ee;
-  --color-accent-2: #a78bfa;
-  --color-accent-3: #34d399;
-  --color-accent-4: #f5a524;
+  --color-accent: #0f5f73;
+  --color-accent-2: #b45309;
+  --color-accent-3: #15803d;
+  --color-accent-4: #b45309;
 
-  --color-ink: #e6edf3;
-  --color-ink-dim: #8b98a9;
-  --color-ink-faint: #55606e;
+  --color-cta: #06c755;
+  --color-cta-ink: #032b12;
 
-  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", monospace;
+  --color-ink: #16181d;
+  --color-ink-dim: #4a505c;
+  --color-ink-faint: #6b7280;
+
+  --font-display: var(--font-noto-thai), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-noto-thai), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", monospace;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -68,6 +71,7 @@
     background-color: var(--color-background);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    line-height: 1.75;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
