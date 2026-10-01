@@ -7,7 +7,16 @@
  *           "storageState": "optional/path/to/login.json",
  *           "shots": [{ "name": "home-desktop", "path": "/", "viewport": "desktop", "fullPage": false,
  *                       "waitFor": "optional css selector",
- *                       "clipHeight": "optional px, crops the shot to the top N px of the viewport" }] }
+ *                       "clipHeight": "optional px, crops the shot to the top N px of the viewport",
+ *                       "height": "optional px, taller viewport for pages whose content sits side by side",
+ *                       "waitForImages": "optional true: force lazy images eager and wait until they load",
+ *                       "remove": [{ "selector": "css", "pattern": "regex on the element's text",
+ *                                    "closest": "optional ancestor selector to remove instead" }] }],
+ *           "remove": [ ...same rules, applied to every shot ] }
+ *
+ * `remove` is for content that should not be in a marketing shot (test rows left in a dev
+ * database, review UI that is not ours to show). It only edits the DOM of the throwaway
+ * local copy being photographed; it never touches the project's data.
  *
  * Log-in flows differ per project, so authenticate once by hand with
  *   npx playwright codegen --save-storage=.capture/<slug>.json <url>
@@ -30,8 +39,10 @@ await mkdir(outDir, { recursive: true });
 
 const browser = await chromium.launch();
 for (const shot of config.shots) {
+  const base = VIEWPORTS[shot.viewport];
   const context = await browser.newContext({
-    ...VIEWPORTS[shot.viewport],
+    ...base,
+    viewport: shot.height ? { ...base.viewport, height: shot.height } : base.viewport,
     storageState: config.storageState,
     locale: "th-TH",
     reducedMotion: "reduce",
@@ -53,6 +64,24 @@ for (const shot of config.shots) {
       '[style*="opacity: 0"], [style*="opacity:0"] { opacity: 1 !important; transform: none !important; }',
     ].join("\n"),
   });
+  for (const rule of [...(config.remove ?? []), ...(shot.remove ?? [])]) {
+    await page.evaluate(({ selector, pattern, closest }) => {
+      const re = new RegExp(pattern);
+      for (const el of document.querySelectorAll(selector)) {
+        if (!re.test(el.textContent ?? "")) continue;
+        (closest ? el.closest(closest) : el)?.remove();
+      }
+    }, { closest: null, ...rule });
+  }
+  if (shot.waitForImages) {
+    // Gallery <img>s are lazy; an unloaded one leaves a blank hole in the shot.
+    await page.evaluate(() => document.querySelectorAll("img").forEach((img) => { img.loading = "eager"; }));
+    await page.waitForFunction(
+      () => [...document.images].every((img) => img.complete && img.naturalWidth > 0),
+      undefined,
+      { timeout: 15000 },
+    ).catch(() => console.warn("some images never loaded for", shot.name));
+  }
   if (shot.waitFor) {
     const target = page.locator(shot.waitFor).first();
     await target.waitFor();

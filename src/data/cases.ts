@@ -59,8 +59,8 @@ export const caseStudies: CaseStudy[] = [
       { label: "ความเร็วบนคอมพิวเตอร์", value: "95-99", source: "Colon_b docs/lighthouse.md:9-13" },
     ],
     images: [
-      { src: img("dental-clinic-website", "home-desktop.webp"), side: "front", alt: "หน้าแรกเว็บคลินิกทันตกรรมบนคอมพิวเตอร์", caption: "หน้าแรกบอกบริการ ราคา และปุ่มจองในจอแรก คนไข้ไม่ต้องเลื่อนหา" },
-      { src: img("dental-clinic-website", "home-mobile.webp"), side: "front", alt: "หน้าแรกเว็บคลินิกบนมือถือ", caption: "คนไข้ส่วนใหญ่เปิดจากมือถือ ปุ่ม LINE และโทรจึงอยู่ใต้นิ้วโป้งเสมอ" },
+      { src: img("dental-clinic-website", "home-desktop.webp"), side: "front", alt: "หน้าแรกเว็บคลินิกทันตกรรมบนคอมพิวเตอร์", caption: "หน้าแรกบอกบริการ คะแนนรีวิว และปุ่มนัดหมายในจอแรก คนไข้ไม่ต้องเลื่อนหา" },
+      { src: img("dental-clinic-website", "home-mobile.webp"), side: "front", alt: "หน้าแรกเว็บคลินิกบนมือถือ", caption: "คนไข้ส่วนใหญ่เปิดจากมือถือ ปุ่มนัดหมายและปุ่ม LINE จึงอยู่ใต้นิ้วโป้งเสมอ" },
       { src: img("dental-clinic-website", "service-invisalign.webp"), side: "front", alt: "หน้าบริการจัดฟันใส", caption: "หน้าบริการแยกรายการ Google จึงส่งคนที่ค้นเรื่องนั้นมาที่หน้านี้ตรงๆ" },
       { src: img("dental-clinic-website", "reviews-gallery.webp"), side: "front", alt: "แกลเลอรีเคสก่อนและหลังพร้อมตัวกรอง", caption: "ตัวกรองตามบริการ คนไข้เห็นเคสที่ใกล้กับตัวเองก่อนตัดสินใจ" },
       { src: img("dental-clinic-website", "lighthouse.webp"), side: "front", alt: "รายงาน Lighthouse คะแนน SEO 100", caption: "คะแนนจากเครื่องมือของ Google เอง ไม่ใช่คำโฆษณา" },
@@ -135,7 +135,6 @@ export const caseStudies: CaseStudy[] = [
       { src: img("used-car-dealer", "car-detail-loan.webp"), side: "front", alt: "หน้ารายละเอียดรถพร้อมเครื่องคำนวณค่างวด", caption: "ลูกค้าเห็นค่างวดเองก่อนทัก คำถามที่มาถึงร้านจึงเป็นคนที่พร้อมซื้อ" },
       { src: img("used-car-dealer", "admin-dashboard.webp"), side: "back", alt: "หน้าแดชบอร์ดหลังบ้านเต็นท์รถ", caption: "หลังบ้านสรุปรถในเต็นท์และคนที่ติดต่อเข้ามา" },
       { src: img("used-car-dealer", "admin-car-edit.webp"), side: "back", alt: "หน้าแก้ไขข้อมูลรถและอัปโหลดรูป", caption: "ลงรถคันใหม่และอัปรูปได้เอง ไม่ต้องรอโปรแกรมเมอร์" },
-      { src: img("used-car-dealer", "admin-leads.webp"), side: "back", alt: "กล่องรายชื่อคนที่ส่งฟอร์มขายรถ", caption: "คนที่อยากขายรถอยู่ในรายการเดียว ตามต่อได้ทุกราย" },
     ],
     seo: {
       title: "ผลงานรับทำเว็บเต็นท์รถมือสอง พร้อมระบบหลังบ้าน",
@@ -169,9 +168,9 @@ export const caseStudies: CaseStudy[] = [
     // Do not use tv-show-*.jpg or booth-celeb.jpg (a celebrity), and never capture with the shared Supabase keys.
     images: [
       { src: img("online-store", "home.webp"), side: "front", alt: "หน้าแรกร้านค้าออนไลน์", caption: "สินค้าขายดีและโปรโมชันอยู่จอแรก" },
-      { src: img("online-store", "checkout-promptpay.webp"), side: "front", alt: "หน้าชำระเงินที่สรุปคำสั่งซื้อและบอกว่าจ่ายด้วย PromptPay QR", caption: "กรอกที่อยู่ เลือกพื้นที่จัดส่ง แล้วรับ QR ชำระเงินได้ในหน้าเดียว" },
-      { src: img("online-store", "admin-dashboard.webp"), side: "back", alt: "แดชบอร์ดหลังบ้านยอดขายวันนี้และเดือนนี้", caption: "ยอดวันนี้ เดือนนี้ และสิ่งที่ต้องทำต่อ อยู่ในหน้าเดียว" },
-      { src: img("online-store", "admin-orders.webp"), side: "back", alt: "รายการออเดอร์พร้อมสถานะ", caption: "ทุกออเดอร์มีประวัติสถานะ ตอบลูกค้าได้ว่าของอยู่ขั้นไหน" },
+      { src: img("online-store", "checkout-promptpay.webp"), side: "front", alt: "หน้าชำระเงินที่สรุปคำสั่งซื้อและบอกว่าจ่ายด้วย PromptPay QR", caption: "กรอกที่อยู่ เลือกพื้นที่จัดส่ง แล้วกดยืนยันเพื่อไปชำระเงิน" },
+      { src: img("online-store", "admin-dashboard.webp"), side: "back", alt: "แดชบอร์ดหลังบ้านยอดขายวันนี้และเดือนนี้", caption: "ยอดวันนี้ เดือนนี้ และออเดอร์ที่ต้องทำต่อ อยู่ในหน้าเดียว (ข้อมูลตัวอย่าง)" },
+      { src: img("online-store", "admin-orders.webp"), side: "back", alt: "รายการออเดอร์พร้อมสถานะ", caption: "ทุกออเดอร์เห็นสถานะ ตอบลูกค้าได้ว่าของอยู่ขั้นไหน (ข้อมูลตัวอย่าง)" },
     ],
     seo: {
       title: "ผลงานรับทำร้านค้าออนไลน์พร้อมระบบหลังบ้าน",

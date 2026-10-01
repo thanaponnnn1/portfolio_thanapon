@@ -2,11 +2,29 @@
   "slug": "used-car-dealer",
   "baseUrl": "http://localhost:3000",
   "storageState": ".capture/used-car-dealer.json",
+  "remove": [
+    { "selector": "a[href^='/admin/reviews']", "pattern": "." },
+    { "selector": "header span", "pattern": "^admin1@vauto[.]com$" }
+  ],
   "shots": [
-    { "name": "car-list", "path": "/cars", "viewport": "desktop", "fullPage": false },
-    { "name": "car-detail-loan", "path": "/cars/isuzu-dmax-spacecab-19-l-da-2022-white", "viewport": "desktop", "fullPage": false, "waitFor": "text=คำนวณค่างวดคันนี้" },
-    { "name": "admin-dashboard", "path": "/admin", "viewport": "desktop", "fullPage": false },
-    { "name": "admin-car-edit", "path": "/admin/cars/cmta059820001vk4k64ppaxrk", "viewport": "desktop", "fullPage": false },
-    { "name": "admin-leads", "path": "/admin/leads", "viewport": "desktop", "fullPage": false, "clipHeight": 600 }
+    {
+      "name": "car-list",
+      "path": "/cars?sort=price-asc",
+      "viewport": "desktop",
+      "fullPage": false,
+      "remove": [{ "selector": "label span", "pattern": "^benz$", "closest": "label" }]
+    },
+    { "name": "car-detail-loan", "path": "/cars/isuzu-dmax-spacecab-19-l-da-2022-white", "viewport": "desktop", "fullPage": false, "height": 1260, "waitForImages": true },
+    {
+      "name": "admin-dashboard",
+      "path": "/admin",
+      "viewport": "desktop",
+      "fullPage": false,
+      "remove": [
+        { "selector": "section h2, section h3", "pattern": "ลูกค้าติดต่อล่าสุด", "closest": "section" },
+        { "selector": "p", "pattern": "^benz ddd dd$", "closest": "li" }
+      ]
+    },
+    { "name": "admin-car-edit", "path": "/admin/cars/cmta059820001vk4k64ppaxrk", "viewport": "desktop", "fullPage": false }
   ]
 }

@@ -7,6 +7,7 @@
  *
  * The home shot is scrolled past the hero on purpose: the hero carries a photo of the owner
  * and the page marquee rotates in booth/celebrity photos that are not ours to show.
+ * Hardcoded demo star ratings and review counts are removed from the DOM first.
  * The checkout form is left empty so no personal data is ever on screen.
  */
 import { mkdir } from "node:fs/promises";
@@ -31,6 +32,13 @@ const page = await context.newPage();
 
 await page.goto(BASE, { waitUntil: "networkidle" });
 await page.addStyleTag({ content: CLEAN_CSS });
+// The demo catalogue ships hardcoded star ratings and review counts (demo-data.ts). Those are
+// invented numbers on a real client's case, so strip every rating row before shooting.
+await page.evaluate(() => {
+  for (const el of document.querySelectorAll("p")) {
+    if (/★\s*\d/.test(el.textContent ?? "") && /รีวิว/.test(el.textContent ?? "")) el.remove();
+  }
+});
 const heading = page.getByRole("heading", { name: /สินค้าขายดี/ }).first();
 const top = await heading.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
 await page.evaluate((y) => window.scrollTo(0, y - 110), top);
