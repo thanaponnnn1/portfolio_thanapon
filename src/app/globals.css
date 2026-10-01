@@ -6,7 +6,8 @@
      `text-base` as a colour utility, which silently overrides the built-in
      font-size of the same name and paints text the page-background colour. */
   /* Light sales theme. Contrast checked against --color-background:
-     ink 16:1, ink-dim 8:1, ink-faint 4.8:1, accent 7.2:1. The CTA uses
+     ink 16:1, ink-dim 8:1, accent 7.2:1, ink-faint 5.6:1 on background and
+     still 4.8:1 on the darkest panel (panel-2), where #6b7280 fell to 3.95. The CTA uses
      dark ink on LINE green: white on #06c755 is only 2.3:1 and fails AA. */
   --color-background: #fbfaf7;
   --color-surface: #ffffff;
@@ -24,7 +25,7 @@
 
   --color-ink: #16181d;
   --color-ink-dim: #4a505c;
-  --color-ink-faint: #6b7280;
+  --color-ink-faint: #5f6572;
 
   --font-display: var(--font-noto-thai), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-noto-thai), ui-sans-serif, system-ui, sans-serif;
