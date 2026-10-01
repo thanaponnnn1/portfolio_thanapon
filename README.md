@@ -46,7 +46,7 @@ npm run dev          # http://localhost:3000
 | `npm test` | Vitest unit tests (data checks, lead parsing, LINE links, sitemap, API route) |
 | `npm run e2e` | Playwright against a production build on port 3100, on a Pixel 7 and an iPhone SE viewport (Chromium for both). Includes the launch checks in `e2e/launch.spec.ts` |
 | `node scripts/capture-work.mjs scripts/capture/<slug>.json` | Screenshot a locally running client project for its case study (see the header of the script) |
-| `node scripts/optimize-images.mjs` | Turn the raw captures into the WebPs the site serves |
+| `node scripts/optimize-images.mjs <slug>` | Turn the raw captures into the WebPs the site serves |
 
 Playwright needs its browsers once: `npx playwright install chromium`.
 
@@ -171,6 +171,9 @@ docker compose up --build     # http://localhost:3000
 The image is a three-stage build on `node:24-alpine` using Next's `standalone`
 output, and runs as a non-root user. `NEXT_PUBLIC_SITE_URL` is a **build arg**,
 not just a runtime variable — it is baked into the client bundle.
+`docker-compose.yml` forwards the LINE, Resend and contact variables at runtime
+(blank by default); `NEXT_PUBLIC_UMAMI_WEBSITE_ID` is a build-time variable too
+and is not wired into the image.
 
 ### CI
 

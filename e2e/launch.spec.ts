@@ -24,7 +24,7 @@ for (const route of SALES_ROUTES) {
     // No job-hunting words on a sales page. Word boundaries, so a hash or a
     // longer word that merely contains "GPA" cannot fail the check.
     const html = await page.content();
-    for (const banned of [/\bBackend Developer\b/, /\bGPA\b/, /kkumail/i]) expect(html).not.toMatch(banned);
+    for (const banned of [/backend developer/i, /\bGPA\b/, /kkumail/i]) expect(html).not.toMatch(banned);
     await expect(page.locator('a[href^="/cv"]')).toHaveCount(0);
 
     // The LINE button is always one tap away.
@@ -46,3 +46,18 @@ test("the case lightbox focuses its close button and returns focus to the screen
   await expect(dialog).toBeHidden();
   await expect(opener).toBeFocused();
 });
+
+// The footer links to these sections. They sit below a sticky header, so the
+// section must land just under it (scroll-mt-24 = 96px), not hidden behind it
+// or far down the page.
+for (const id of ["clinic-website", "booking-system", "back-office"]) {
+  test(`/services#${id} scrolls to just under the sticky header`, async ({ page }) => {
+    await page.goto(`/services#${id}`);
+    await expect(page.locator(`#${id} h2`)).toBeInViewport();
+    // html has scroll-behavior: smooth, so the jump is animated: poll until
+    // the section top settles where scroll-mt-24 puts it (96px, +/-40).
+    await expect
+      .poll(async () => Math.abs(((await page.locator(`#${id}`).boundingBox())?.y ?? -999) - 96), { timeout: 5000 })
+      .toBeLessThanOrEqual(40);
+  });
+}

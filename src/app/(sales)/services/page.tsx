@@ -20,7 +20,7 @@ export default function ServicesPage() {
       {services.map((service) => {
         const proofs = service.proofSlugs.map(getCase).filter((study) => study !== undefined);
         return (
-          <section key={service.id} id={service.id} className="defer-render mt-12 scroll-mt-24 border-t border-line pt-10">
+          <section key={service.id} id={service.id} className="mt-12 scroll-mt-24 border-t border-line pt-10">
             <h2 className="text-2xl font-bold">{service.heading}</h2>
             <p className="mt-3 text-lg">{service.lead}</p>
             <ul className="mt-4 list-disc space-y-1 pl-6">{service.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
