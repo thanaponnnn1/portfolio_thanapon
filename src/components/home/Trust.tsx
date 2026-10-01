@@ -4,7 +4,7 @@ import { business } from "@/data/business";
 
 export function Trust() {
   return (
-    <section id="trust" className="bg-panel py-16">
+    <section id="trust" className="defer-render bg-panel py-16">
       <Container className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
         <Image src={business.avatar} alt={`รูป ${business.nameTh}`} width={144} height={144} className="rounded-full border border-line object-cover" />
         <div>

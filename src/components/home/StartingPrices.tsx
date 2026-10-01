@@ -4,7 +4,7 @@ import { formatBaht, homeStartingPrices } from "@/data/pricing";
 
 export function StartingPrices() {
   return (
-    <section id="prices" className="py-16">
+    <section id="prices" className="defer-render py-16">
       <Container>
         <h2 className="text-2xl font-bold sm:text-3xl">ราคาเริ่มต้น</h2>
         <dl className="mt-6 divide-y divide-line rounded-xl border border-line bg-surface">

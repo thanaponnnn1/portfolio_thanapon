@@ -24,7 +24,7 @@ const problems = [
 
 export function Problems() {
   return (
-    <section id="problems" className="py-16">
+    <section id="problems" className="defer-render py-16">
       <Container>
         <h2 className="text-2xl font-bold sm:text-3xl">ปัญหาที่แก้ให้</h2>
         <ul className="mt-8 grid gap-4 md:grid-cols-3">

@@ -6,7 +6,7 @@ import { featuredCases } from "@/data/cases";
 export function FeaturedWork() {
   const cases = featuredCases.filter((study) => study.published);
   return (
-    <section id="work" className="bg-panel py-16">
+    <section id="work" className="defer-render bg-panel py-16">
       <Container>
         <h2 className="text-2xl font-bold sm:text-3xl">ผลงานที่ดูได้จริง</h2>
         <div className="mt-8 grid gap-6 md:grid-cols-2">

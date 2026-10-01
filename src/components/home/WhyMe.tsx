@@ -9,7 +9,7 @@ const reasons = [
 
 export function WhyMe() {
   return (
-    <section id="why" className="py-16">
+    <section id="why" className="defer-render py-16">
       <Container>
         <h2 className="text-2xl font-bold sm:text-3xl">ทำไมต้องจ้างคนนี้</h2>
         <ul className="mt-6 space-y-3">

@@ -157,3 +157,11 @@ html.lenis body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Below-the-fold sections skip layout and paint until they near the viewport.
+   Long Thai paragraphs are costly to lay out (dictionary word breaking), and
+   this keeps that work off the main thread during load. */
+@utility defer-render {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}

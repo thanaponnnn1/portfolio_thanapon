@@ -9,7 +9,7 @@ const steps = [
 
 export function Process() {
   return (
-    <section id="process" className="bg-panel py-16">
+    <section id="process" className="defer-render bg-panel py-16">
       <Container>
         <h2 className="text-2xl font-bold sm:text-3xl">ทำงานยังไง</h2>
         <ol className="mt-8 grid gap-4 md:grid-cols-4">

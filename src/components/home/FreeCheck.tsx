@@ -5,7 +5,7 @@ import { lineMessageUrl } from "@/lib/line-links";
 
 export function FreeCheck() {
   return (
-    <section id="free-check" className="py-16">
+    <section id="free-check" className="defer-render py-16">
       <Container className="rounded-2xl bg-ink px-6 py-12 text-background sm:px-10">
         <h2 className="text-2xl font-bold sm:text-3xl">ส่งชื่อคลินิกมา ผมเช็กอันดับ Google และความเร็วเว็บให้ฟรี</h2>
         <p className="mt-3 text-lg opacity-90">ตอบภายใน 1 วัน ไม่มีค่าใช้จ่าย ไม่ต้องจ้างต่อ</p>
