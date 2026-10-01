@@ -57,3 +57,23 @@ test("demo case says it is a demo and offers the demo", async ({ page }) => {
 test("unknown case slug is a 404", async ({ request }) => {
   expect((await request.get("/work/nope")).status()).toBe(404);
 });
+
+test("pricing shows the full table, terms and FAQ schema", async ({ page }) => {
+  await page.goto("/pricing");
+  const table = page.getByRole("table");
+  for (const value of ["30,000", "70,000", "150,000+", "600,000+"]) await expect(table).toContainText(value);
+  await expect(page.getByText("แนะนำ").first()).toBeVisible();
+  for (const term of ["มัดจำ 40% เริ่มงาน", "รับประกัน 90 วัน", "รับงานพร้อมกันไม่เกิน 2 โปรเจกต์"]) await expect(page.getByText(term, { exact: true })).toBeVisible();
+  // Playwright's hasText ignores <script> content, and the layout also emits a
+  // business ld+json, so read every script's textContent and count FAQPage.
+  const scripts = await page.locator('script[type="application/ld+json"]').evaluateAll((els) => els.map((el) => el.textContent ?? ""));
+  expect(scripts.filter((text) => text.includes("FAQPage"))).toHaveLength(1);
+});
+
+test("services has one anchored section per keyword with a price", async ({ page }) => {
+  await page.goto("/services");
+  for (const id of ["clinic-website", "booking-system", "back-office", "line-bot", "mobile-app"]) {
+    await expect(page.locator(`#${id} h2`)).toBeVisible();
+    await expect(page.locator(`#${id}`)).toContainText("เริ่มต้น");
+  }
+});
