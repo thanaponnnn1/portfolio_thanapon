@@ -5,6 +5,7 @@ import { Hero } from "@/components/home/Hero";
 import { Problems } from "@/components/home/Problems";
 import { Process } from "@/components/home/Process";
 import { StartingPrices } from "@/components/home/StartingPrices";
+import { Stats } from "@/components/home/Stats";
 import { Trust } from "@/components/home/Trust";
 import { WhyMe } from "@/components/home/WhyMe";
 
@@ -15,6 +16,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Stats />
       <Problems />
       <FeaturedWork />
       <StartingPrices />
