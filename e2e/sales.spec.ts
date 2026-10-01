@@ -32,3 +32,28 @@ test("home answers the five questions in order (spec §1)", async ({ page }) => 
   const cards = page.locator("#work a[href^='/work/']");
   await expect(cards.first()).toHaveAttribute("href", "/work/dental-clinic-website");
 });
+
+test("every published case page follows the spec §5 structure", async ({ page }) => {
+  await page.goto("/work");
+  const links = await page.locator("main a[href^='/work/']").evaluateAll((els) => els.map((el) => el.getAttribute("href")));
+  expect(links.length).toBeGreaterThanOrEqual(4);
+
+  for (const href of links) {
+    await page.goto(href!);
+    for (const heading of ["ธุรกิจ", "ปัญหาก่อนทำ", "สิ่งที่ทำ", "ผลลัพธ์"]) {
+      await expect(page.getByRole("heading", { name: heading })).toBeVisible();
+    }
+    expect(await page.locator("main figure img").count()).toBeGreaterThanOrEqual(3);
+    await expect(page.locator('main a[data-umami-event="line-click"]').first()).toBeVisible();
+  }
+});
+
+test("demo case says it is a demo and offers the demo", async ({ page }) => {
+  await page.goto("/work/clinic-booking-system");
+  await expect(page.getByText("ระบบตัวอย่าง").first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "ขอลองเดโม ทาง LINE" })).toBeVisible();
+});
+
+test("unknown case slug is a 404", async ({ request }) => {
+  expect((await request.get("/work/nope")).status()).toBe(404);
+});
