@@ -2,7 +2,13 @@ import { formatBaht, priceRows, recommendedTier, tierLabels, tiers } from "@/dat
 
 export function PriceTable() {
   return (
-    <div className="overflow-x-auto rounded-xl border border-line bg-surface">
+    // Focusable region: a scrollable area needs a tab stop so keyboard users can scroll it.
+    <div
+      role="region"
+      aria-label="ตารางราคา"
+      tabIndex={0}
+      className="overflow-x-auto rounded-xl border border-line bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+    >
       <table className="w-full min-w-[34rem] text-left">
         <caption className="sr-only">ราคาแพ็กเกจแยกตามบริการ หน่วยบาท</caption>
         <thead>

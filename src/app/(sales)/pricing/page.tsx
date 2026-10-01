@@ -5,7 +5,7 @@ import { Container } from "@/components/site/Container";
 import { JsonLd } from "@/components/site/JsonLd";
 import { LineButton } from "@/components/site/LineButton";
 import { faqs } from "@/data/faq";
-import { clinicBundle, clinicSubscription, formatBaht, maintenancePlans, pricingTerms } from "@/data/pricing";
+import { clinicBundle, clinicSubscription, formatBaht, getPriceRow, maintenancePlans, pricingTerms } from "@/data/pricing";
 
 export const metadata: Metadata = {
   title: "ราคารับทำเว็บไซต์และระบบนัดหมายคลินิก เริ่มต้น 30,000 บาท",
@@ -57,7 +57,7 @@ export default function PricingPage() {
       <section className="mt-10 rounded-xl bg-panel p-6">
         <h2 className="text-xl font-bold">งานแบบไหนที่ผมไม่ใช่คนที่เหมาะ</h2>
         <p className="mt-2 text-ink-dim">
-          ถ้างบต่ำกว่า 30,000 บาท หรือต้องการคนยิงแอด Facebook ผมไม่รับ และจะบอกตรงๆ แทนการรับแล้วทำได้ไม่ดี
+          ถ้างบต่ำกว่า {formatBaht(getPriceRow("website").prices.starter)} บาท หรือต้องการคนยิงแอด Facebook ผมไม่รับ และจะบอกตรงๆ แทนการรับแล้วทำได้ไม่ดี
         </p>
       </section>
 
