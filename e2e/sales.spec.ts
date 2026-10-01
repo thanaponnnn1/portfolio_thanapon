@@ -16,3 +16,19 @@ test("home has the sales shell and no link to /cv", async ({ page }) => {
   const jsonLd = await page.locator('script[type="application/ld+json"]').textContent();
   expect(jsonLd).toContain("ProfessionalService");
 });
+
+test("home answers the five questions in order (spec §1)", async ({ page }) => {
+  await page.goto("/");
+  const h1 = page.getByRole("heading", { level: 1 });
+  await expect(h1).toHaveText("ทำเว็บไซต์และระบบนัดหมายให้คลินิกและร้านค้า");
+  await expect(page.getByText("ให้คนไข้จองเองได้ ระบบเตือนนัดเอง และเจ้าของเห็นตัวเลขทั้งร้านในหน้าเดียว")).toBeVisible();
+
+  const order = ["#problems", "#work", "#prices", "#process", "#why", "#trust", "#free-check"];
+  const tops = await Promise.all(order.map((id) => page.locator(id).evaluate((el) => el.getBoundingClientRect().top)));
+  expect([...tops].sort((a, b) => a - b)).toEqual(tops);
+
+  // Prices are on the home page, no click needed (spec §10).
+  for (const price of ["30,000", "60,000", "120,000", "250,000"]) await expect(page.locator("#prices")).toContainText(price);
+  const cards = page.locator("#work a[href^='/work/']");
+  await expect(cards.first()).toHaveAttribute("href", "/work/dental-clinic-website");
+});
