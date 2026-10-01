@@ -16,7 +16,7 @@ export async function sendLeadEmail(lead: Lead, env: Env = process.env, fetchImp
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         from,
-        to: [env.CONTACT_TO_EMAIL ?? business.email],
+        to: [env.CONTACT_TO_EMAIL || business.email],
         ...(EMAIL_PATTERN.test(lead.contact) ? { reply_to: lead.contact } : {}),
         subject: `ฟอร์มจากเว็บ: ${lead.name}`,
         text: formatLeadText(lead),

@@ -41,4 +41,28 @@ describe("POST /api/contact", () => {
     expect((await post({ name: "bot", contact: "x", company: "spam" })).status).toBe(200);
     expect(fetchSpy).not.toHaveBeenCalled();
   });
+
+  it("returns 502 when LINE is not configured and the email fails", async () => {
+    vi.stubEnv("LINE_CHANNEL_ACCESS_TOKEN", "");
+    vi.stubEnv("LINE_OWNER_USER_ID", "");
+    vi.stubEnv("RESEND_API_KEY", "k");
+    vi.stubEnv("CONTACT_FROM_EMAIL", "hello@example.com");
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("", { status: 500 })));
+    expect((await post({ name: "หมอเอ", contact: "0812345678" })).status).toBe(502);
+  });
+
+  it("rate limits the fourth request from the same address in the window", async () => {
+    vi.stubEnv("LINE_CHANNEL_ACCESS_TOKEN", "t");
+    vi.stubEnv("LINE_OWNER_USER_ID", "U1");
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("{}", { status: 200 })));
+    const sameIp = () =>
+      POST(new Request("http://x/api/contact", {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-forwarded-for": "203.0.113.9" },
+        body: JSON.stringify({ name: "หมอเอ", contact: "0812345678" }),
+      }));
+    for (let i = 0; i < 3; i += 1) expect((await sameIp()).status).toBe(200);
+    expect((await sameIp()).status).toBe(429);
+  });
 });

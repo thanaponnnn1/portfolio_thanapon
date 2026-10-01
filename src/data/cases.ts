@@ -94,10 +94,10 @@ export const caseStudies: CaseStudy[] = [
       "นี่คือระบบตัวอย่างที่พร้อมติดตั้ง ยังไม่ได้ใช้งานกับคลินิกจริง จึงยังไม่มีตัวเลขผลลัพธ์มาอวด ทัก LINE มาขอลองเดโมแล้วกดดูเองได้เลย",
     metrics: [],
     images: [
-      { src: img("clinic-booking-system", "queue-board.webp"), side: "back", alt: "กระดานคิววันนี้แยกตามพนักงาน", caption: "เปิดมาเห็นทันทีว่าใครว่าง ใครติดลูกค้า สีบอกสถานะแต่ละคิว" },
-      { src: img("clinic-booking-system", "calendar.webp"), side: "back", alt: "ปฏิทินนัดหมายของคลินิก", caption: "นัดทั้งสัปดาห์ในหน้าเดียว ไม่ต้องเปิดสมุดทีละหน้า" },
-      { src: img("clinic-booking-system", "winback.webp"), side: "back", alt: "หน้าแคมเปญตามลูกค้าเก่า", caption: "ส่งไปกี่คน กลับมากี่คน ได้เงินเท่าไร เห็นเป็นตัวเลข" },
-      { src: img("clinic-booking-system", "daily-summary.webp"), side: "back", alt: "สรุปยอดประจำวันพร้อมกราฟ 7 วัน", caption: "สรุปยอดวันนี้ เทียบ 7 วันย้อนหลัง แยกตามพนักงาน" },
+      { src: img("clinic-booking-system", "queue-board.webp"), side: "back", alt: "กระดานคิววันนี้แยกตามพนักงาน", caption: "เปิดมาเห็นทันทีว่าใครว่าง ใครติดลูกค้า สีบอกสถานะแต่ละคิว (ข้อมูลตัวอย่าง)" },
+      { src: img("clinic-booking-system", "calendar.webp"), side: "back", alt: "ปฏิทินนัดหมายของคลินิก", caption: "นัดทั้งสัปดาห์ในหน้าเดียว ไม่ต้องเปิดสมุดทีละหน้า (ข้อมูลตัวอย่าง)" },
+      { src: img("clinic-booking-system", "winback.webp"), side: "back", alt: "หน้าแคมเปญตามลูกค้าเก่า", caption: "ส่งไปกี่คน กลับมากี่คน ได้เงินเท่าไร เห็นเป็นตัวเลข (ข้อมูลตัวอย่าง)" },
+      { src: img("clinic-booking-system", "daily-summary.webp"), side: "back", alt: "สรุปยอดประจำวันพร้อมกราฟ 7 วัน", caption: "สรุปยอดวันนี้ เทียบ 7 วันย้อนหลัง แยกตามพนักงาน (ข้อมูลตัวอย่าง)" },
     ],
     demo: { href: lineMessageUrl("ขอลองเดโมระบบนัดหมายคลินิก"), label: "ขอลองเดโม ทาง LINE" },
     // video: "<I-14 unlisted YouTube URL>" — add when provided

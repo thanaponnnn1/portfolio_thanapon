@@ -8,7 +8,7 @@ services:
     ports:
       - "3000:3000"
     environment:
-      # Optional — without these the contact form falls back to mailto.
+      # Optional. Without a channel the sales form falls back to the LINE button.
       RESEND_API_KEY: ${RESEND_API_KEY:-}
       CONTACT_FROM_EMAIL: ${CONTACT_FROM_EMAIL:-}
       CONTACT_TO_EMAIL: ${CONTACT_TO_EMAIL:-}
