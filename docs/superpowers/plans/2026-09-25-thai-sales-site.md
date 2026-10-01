@@ -1555,7 +1555,7 @@ Log in as the demo admin (README.md:61-67, password `demo1234`) with `npx playwr
 cd ../V-autocar && docker compose -f docker-compose.dev.yml up -d && npm run seed   # see README.md:37-45
 ```
 
-Admin login: `admin1@vauto.com` / `a123123a`. Shots: `car-list`, `car-detail-loan` (scroll so the loan calculator is in view, e.g. with `waitFor` on its heading), `admin-dashboard`, `admin-car-edit`, `admin-leads`. **Never shoot the reviews page** (invented names next to real customer photos).
+Admin login: the seed admin login in V-autocar README.md:37. Shots: `car-list`, `car-detail-loan` (scroll so the loan calculator is in view, e.g. with `waitFor` on its heading), `admin-dashboard`, `admin-car-edit`, `admin-leads`. **Never shoot the reviews page** (invented names next to real customer photos).
 
 - [ ] **Step 5: Capture `online-store` (ecom_work)**
 
