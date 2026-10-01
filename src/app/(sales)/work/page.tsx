@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/site/Container";
-import { CaseCard } from "@/components/work/CaseCard";
+import { PageHero } from "@/components/site/PageHero";
+import { CaseBento } from "@/components/work/CaseCard";
+import { business } from "@/data/business";
 import { publishedCases } from "@/data/cases";
 
 export const metadata: Metadata = {
@@ -12,11 +14,13 @@ export const metadata: Metadata = {
 export default function WorkPage() {
   const cases = [...publishedCases].sort((a, b) => (a.featured || 99) - (b.featured || 99));
   return (
-    <Container className="py-14">
-      <h1 className="text-3xl font-bold sm:text-4xl">ผลงาน</h1>
-      <div className="mt-8 grid gap-6 md:grid-cols-2">
-        {cases.map((study, index) => <CaseCard key={study.slug} study={study} priority={index < 2} />)}
-      </div>
-    </Container>
+    <>
+      <PageHero eyebrow={`รับทำเว็บและระบบ · ${business.city}`} title="ผลงาน">
+        <p className="mt-4 max-w-2xl text-lg text-ink-dim">{business.heroProof}</p>
+      </PageHero>
+      <Container className="py-14">
+        <CaseBento cases={cases} priorityCount={2} />
+      </Container>
+    </>
   );
 }
