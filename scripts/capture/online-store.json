@@ -1,0 +1,9 @@
+{
+  "slug": "online-store",
+  "baseUrl": "http://localhost:5173",
+  "storageState": ".capture/online-store.json",
+  "shots": [
+    { "name": "admin-dashboard", "path": "/", "viewport": "desktop", "fullPage": false },
+    { "name": "admin-orders", "path": "/orders", "viewport": "desktop", "fullPage": false }
+  ]
+}

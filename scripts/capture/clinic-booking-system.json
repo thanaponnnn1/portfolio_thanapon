@@ -1,0 +1,11 @@
+{
+  "slug": "clinic-booking-system",
+  "baseUrl": "http://localhost:3000",
+  "storageState": ".capture/clinic-booking-system.json",
+  "shots": [
+    { "name": "queue-board", "path": "/", "viewport": "desktop", "fullPage": false },
+    { "name": "calendar", "path": "/calendar", "viewport": "desktop", "fullPage": false },
+    { "name": "winback", "path": "/campaigns", "viewport": "desktop", "fullPage": false },
+    { "name": "daily-summary", "path": "/summary", "viewport": "desktop", "fullPage": false }
+  ]
+}

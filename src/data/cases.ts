@@ -32,7 +32,7 @@ const img = (slug: string, file: string) => `/images/work/${slug}/${file}`;
 export const caseStudies: CaseStudy[] = [
   {
     slug: "dental-clinic-website",
-    published: false,
+    published: true,
     featured: 1,
     kind: "client",
     hasBackOffice: false, // content lives in data files; Colon_b has no admin UI
@@ -72,7 +72,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "clinic-booking-system",
-    published: false,
+    published: true,
     featured: 2,
     kind: "demo", // cinic_system: demo brand "THNP Clinic", no real client, not deployed
     hasBackOffice: true,
@@ -98,7 +98,6 @@ export const caseStudies: CaseStudy[] = [
       { src: img("clinic-booking-system", "calendar.webp"), side: "back", alt: "ปฏิทินนัดหมายของคลินิก", caption: "นัดทั้งสัปดาห์ในหน้าเดียว ไม่ต้องเปิดสมุดทีละหน้า" },
       { src: img("clinic-booking-system", "winback.webp"), side: "back", alt: "หน้าแคมเปญตามลูกค้าเก่า", caption: "ส่งไปกี่คน กลับมากี่คน ได้เงินเท่าไร เห็นเป็นตัวเลข" },
       { src: img("clinic-booking-system", "daily-summary.webp"), side: "back", alt: "สรุปยอดประจำวันพร้อมกราฟ 7 วัน", caption: "สรุปยอดวันนี้ เทียบ 7 วันย้อนหลัง แยกตามพนักงาน" },
-      { src: img("clinic-booking-system", "line-reminder.webp"), side: "front", alt: "ข้อความเตือนนัดใน LINE พร้อมปุ่มยืนยัน", caption: "คนไข้กดยืนยันหรือขอเลื่อนได้ในแชต ไม่ต้องโทรกลับ" },
     ],
     demo: { href: lineMessageUrl("ขอลองเดโมระบบนัดหมายคลินิก"), label: "ขอลองเดโม ทาง LINE" },
     // video: "<I-14 unlisted YouTube URL>" — add when provided
@@ -109,7 +108,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "used-car-dealer",
-    published: false,
+    published: true,
     featured: 3,
     kind: "client", // CONFIRM via I-9
     hasBackOffice: true,
@@ -145,7 +144,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "online-store",
-    published: false,
+    published: true,
     featured: 4,
     kind: "client", // CONFIRM via I-9
     hasBackOffice: true,
@@ -170,7 +169,7 @@ export const caseStudies: CaseStudy[] = [
     // Do not use tv-show-*.jpg or booth-celeb.jpg (a celebrity), and never capture with the shared Supabase keys.
     images: [
       { src: img("online-store", "home.webp"), side: "front", alt: "หน้าแรกร้านค้าออนไลน์", caption: "สินค้าขายดีและโปรโมชันอยู่จอแรก" },
-      { src: img("online-store", "checkout-promptpay.webp"), side: "front", alt: "หน้าชำระเงินด้วย QR พร้อมเพย์พร้อมตัวนับเวลา", caption: "สแกนจ่ายได้ทันที นับถอยหลังให้ลูกค้ารู้ว่าต้องจ่ายภายในเมื่อไร" },
+      { src: img("online-store", "checkout-promptpay.webp"), side: "front", alt: "หน้าชำระเงินที่สรุปคำสั่งซื้อและบอกว่าจ่ายด้วย PromptPay QR", caption: "กรอกที่อยู่ เลือกพื้นที่จัดส่ง แล้วรับ QR ชำระเงินได้ในหน้าเดียว" },
       { src: img("online-store", "admin-dashboard.webp"), side: "back", alt: "แดชบอร์ดหลังบ้านยอดขายวันนี้และเดือนนี้", caption: "ยอดวันนี้ เดือนนี้ และสิ่งที่ต้องทำต่อ อยู่ในหน้าเดียว" },
       { src: img("online-store", "admin-orders.webp"), side: "back", alt: "รายการออเดอร์พร้อมสถานะ", caption: "ทุกออเดอร์มีประวัติสถานะ ตอบลูกค้าได้ว่าของอยู่ขั้นไหน" },
     ],

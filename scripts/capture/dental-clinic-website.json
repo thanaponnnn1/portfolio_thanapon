@@ -1,0 +1,11 @@
+{
+  "slug": "dental-clinic-website",
+  "baseUrl": "http://localhost:3000",
+  "shots": [
+    { "name": "home-desktop", "path": "/", "viewport": "desktop", "fullPage": false },
+    { "name": "home-mobile", "path": "/", "viewport": "mobile", "fullPage": false },
+    { "name": "service-invisalign", "path": "/services/invisalign", "viewport": "desktop", "fullPage": false },
+    { "name": "reviews-gallery", "path": "/reviews", "viewport": "desktop", "fullPage": false, "waitFor": "img" },
+    { "name": "lighthouse", "path": "file:///C:/thanapon/portfolio_thanapon/.capture/dental-clinic-website/lh.html", "viewport": "desktop", "fullPage": true }
+  ]
+}

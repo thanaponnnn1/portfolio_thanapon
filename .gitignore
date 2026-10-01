@@ -36,6 +36,9 @@ yarn-error.log*
 # local visual-check output (screenshot.mjs / perf.mjs write here)
 .preview*/
 
+# raw case-study screenshots before optimize-images.mjs converts them
+/.capture/
+
 # test tooling
 /test-results/
 /playwright-report/
