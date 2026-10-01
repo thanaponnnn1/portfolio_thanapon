@@ -8,7 +8,8 @@ import { faqs } from "@/data/faq";
 import { clinicBundle, clinicSubscription, formatBaht, getPriceRow, maintenancePlans, pricingTerms } from "@/data/pricing";
 
 export const metadata: Metadata = {
-  title: "ราคารับทำเว็บไซต์และระบบนัดหมายคลินิก เริ่มต้น 30,000 บาท",
+  // Derived so the title cannot drift from the price table.
+  title: `ราคารับทำเว็บไซต์และระบบนัดหมายคลินิก เริ่มต้น ${formatBaht(getPriceRow("website").prices.starter)} บาท`,
   description: "ตารางราคารับทำเว็บไซต์ ร้านค้าออนไลน์ ระบบหลังบ้าน ระบบนัดหมายคลินิก บอท LINE และแอปมือถือ พร้อมค่าดูแลรายเดือนและเงื่อนไขชัดเจน",
   alternates: { canonical: "/pricing" },
 };

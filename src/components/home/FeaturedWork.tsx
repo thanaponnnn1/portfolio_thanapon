@@ -12,7 +12,7 @@ export function FeaturedWork() {
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           {cases.map((study) => <CaseCard key={study.slug} study={study} />)}
         </div>
-        <Link href="/work" className="mt-8 inline-block font-semibold text-accent underline underline-offset-4">ดูผลงานทั้งหมด</Link>
+        <Link href="/work" className="mt-8 inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">ดูผลงานทั้งหมด</Link>
       </Container>
     </section>
   );

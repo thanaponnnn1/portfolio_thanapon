@@ -15,7 +15,7 @@ export function StartingPrices() {
             </div>
           ))}
         </dl>
-        <Link href="/pricing" className="mt-6 inline-block font-semibold text-accent underline underline-offset-4">ดูแพ็กเกจและราคาทั้งหมด</Link>
+        <Link href="/pricing" className="mt-6 inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">ดูแพ็กเกจและราคาทั้งหมด</Link>
       </Container>
     </section>
   );

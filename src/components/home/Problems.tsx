@@ -32,7 +32,7 @@ export function Problems() {
             <li key={item.pain} className="rounded-xl border border-line bg-surface p-6">
               <p className="text-lg font-bold">{item.pain}</p>
               <p className="mt-2 text-ink-dim">{item.fix}</p>
-              <Link href={item.href} className="mt-4 inline-block font-semibold text-accent underline underline-offset-4">
+              <Link href={item.href} className="mt-4 inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">
                 {item.link}
               </Link>
             </li>

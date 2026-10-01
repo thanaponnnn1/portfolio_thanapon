@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { LineButton } from "@/components/site/LineButton";
+import { business } from "@/data/business";
 
 type Status = "idle" | "sending" | "sent" | "error" | "unconfigured";
 
@@ -31,7 +32,7 @@ export function LeadForm() {
     }
   }
 
-  if (status === "sent") return <p role="status" className="rounded-lg bg-panel p-5 font-semibold">ได้รับข้อความแล้ว ผมจะติดต่อกลับภายใน 1 วัน</p>;
+  if (status === "sent") return <p role="status" className="rounded-lg bg-panel p-5 font-semibold">ได้รับข้อความแล้ว ผมจะติดต่อกลับภายใน {business.replyWithin} ในเวลา {business.hours}</p>;
   if (status === "unconfigured") return <div role="status" className="space-y-3"><p>ฟอร์มยังใช้ไม่ได้ชั่วคราว ทัก LINE แทนได้เลย</p><LineButton location="form-fallback" /></div>;
 
   const input = "mt-1 block w-full rounded-lg border border-line bg-surface px-4 py-3 text-base";

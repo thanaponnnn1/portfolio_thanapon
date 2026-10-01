@@ -10,7 +10,7 @@ export function Trust() {
         <div>
           <h2 className="text-2xl font-bold">{business.nameTh}</h2>
           <p className="text-ink-dim">อยู่{business.province} รับงานเองทุกชิ้น</p>
-          <p className="mt-3">โทร <a href={business.phoneHref} className="font-semibold text-accent underline">{business.phoneDisplay}</a></p>
+          <p className="mt-3">โทร <a href={business.phoneHref} className="inline-flex min-h-11 items-center font-semibold text-accent underline">{business.phoneDisplay}</a></p>
           <p>LINE <span className="font-semibold">{business.lineId}</span></p>
           {business.testimonial ? <blockquote className="mt-4 border-l-4 border-accent pl-4 italic">{business.testimonial}</blockquote> : null}
         </div>

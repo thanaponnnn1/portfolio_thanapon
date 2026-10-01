@@ -13,7 +13,7 @@ export function FreeCheck() {
           <LineButton location="free-check" size="lg" href={lineMessageUrl("ขอเช็กอันดับ Google ฟรี ชื่อคลินิก/ร้าน: ")}>
             ส่งชื่อทาง LINE
           </LineButton>
-          <Link href="/contact" className="font-semibold underline underline-offset-4">หรือกรอกฟอร์ม</Link>
+          <Link href="/contact" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">หรือกรอกฟอร์ม</Link>
         </div>
       </Container>
     </section>

@@ -54,9 +54,9 @@ export const caseStudies: CaseStudy[] = [
     result:
       'เว็บเปิดได้ไม่กี่วัน ขึ้นหน้า 3 ของ Google แล้วสำหรับคำว่า "จัดฟันใสโคราช ราคา" (ประมาณอันดับ 22-23 วัดแบบไม่ระบุตัวตน 24 ก.ย. 2569)', // spec §16
     metrics: [
-      { label: "SEO (Lighthouse)", value: "100", source: "Colon_b docs/lighthouse.md, 16 ก.ย. 2569" },
-      { label: "การเข้าถึง (Lighthouse)", value: "100", source: "Colon_b docs/lighthouse.md, 16 ก.ย. 2569" },
-      { label: "ความเร็วบนคอมพิวเตอร์", value: "95-99", source: "Colon_b docs/lighthouse.md:9-13" },
+      { label: "SEO (Lighthouse)", value: "100", source: "รายงาน Lighthouse 16 ก.ย. 2569" },
+      { label: "การเข้าถึง (Lighthouse)", value: "100", source: "รายงาน Lighthouse 16 ก.ย. 2569" },
+      { label: "ความเร็วบนคอมพิวเตอร์", value: "95-99", source: "รายงาน Lighthouse 16 ก.ย. 2569 (5 หน้าสำคัญ)" },
     ],
     images: [
       { src: img("dental-clinic-website", "home-desktop.webp"), side: "front", alt: "หน้าแรกเว็บคลินิกทันตกรรมบนคอมพิวเตอร์", caption: "หน้าแรกบอกบริการ คะแนนรีวิว และปุ่มนัดหมายในจอแรก คนไข้ไม่ต้องเลื่อนหา" },

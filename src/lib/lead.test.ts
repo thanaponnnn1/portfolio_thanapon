@@ -21,7 +21,9 @@ describe("parseLead", () => {
 
   it("caps field lengths", () => {
     expect(parseLead({ name: "ก".repeat(101), contact: "x" }).ok).toBe(false);
-    expect(parseLead({ name: "หมอเอ", contact: "081", message: "ก".repeat(2001) }).ok).toBe(false);
+    // The /cv textarea allows 5,000 characters, so the server must accept that many.
+    expect(parseLead({ name: "หมอเอ", contact: "081", message: "ก".repeat(5000) }).ok).toBe(true);
+    expect(parseLead({ name: "หมอเอ", contact: "081", message: "ก".repeat(5001) }).ok).toBe(false);
   });
 });
 

@@ -27,6 +27,7 @@ export function CaseGallery({ images }: { images: CaseImage[] }) {
         src={zoomed?.src ?? null}
         alt={zoomed?.alt ?? ""}
         caption={zoomed?.caption}
+        closeLabel="ปิด"
         onClose={() => setZoomed(null)}
       />
     </>
