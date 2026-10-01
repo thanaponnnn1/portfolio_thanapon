@@ -146,6 +146,102 @@ html.lenis body {
   background-size: 64px 64px;
 }
 
+/* ─── Sales theme: gradient + bento ─────────────────────────────── */
+/* Soft mesh of brand colours. Kept at low strength so ink-dim text placed on
+   it stays well above 4.5:1 (the strongest tint is ~12% teal). */
+@utility bg-mesh {
+  background-color: var(--color-background);
+  background-image:
+    radial-gradient(55% 60% at 0% 0%, color-mix(in oklab, var(--color-accent) 12%, transparent), transparent 70%),
+    radial-gradient(45% 55% at 100% 10%, color-mix(in oklab, var(--color-cta) 12%, transparent), transparent 70%),
+    radial-gradient(40% 45% at 75% 100%, color-mix(in oklab, var(--color-accent-2) 8%, transparent), transparent 70%);
+}
+
+/* Faint dot pattern that fades out towards the edges. Purely decorative. */
+@utility bg-dots {
+  background-image: radial-gradient(color-mix(in oklab, var(--color-accent) 22%, transparent) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 70% 65% at 50% 40%, #000 30%, transparent 80%);
+}
+
+/* The deep teal used by the free-check panel and dark tiles. White text on
+   both stops is above 7:1. */
+@utility bg-teal-deep {
+  background-color: #0b4a5a;
+  background-image: linear-gradient(135deg, #0f5f73 0%, #0b4a5a 55%, #083a47 100%);
+}
+
+/* Headline highlight. Both stops are dark enough for 4.5:1 on the page. */
+@utility text-brand-gradient {
+  background-image: linear-gradient(95deg, var(--color-accent) 0%, #0e6f63 55%, var(--color-accent-3) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Soft card shadow used across the sales pages. */
+@utility shadow-soft {
+  box-shadow:
+    0 1px 2px rgb(22 24 29 / 0.04),
+    0 8px 24px -12px rgb(22 24 29 / 0.12);
+}
+@utility shadow-lift {
+  box-shadow:
+    0 2px 4px rgb(22 24 29 / 0.04),
+    0 20px 40px -18px rgb(15 95 115 / 0.28);
+}
+
+/* Small "live" dot in the hero eyebrow. */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  80%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+.pulse-dot {
+  position: relative;
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--color-cta);
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: pulse-ring 2s var(--ease-out-expo) infinite;
+}
+
+/* Scroll reveal. Content is fully visible by default: the animation only runs
+   in browsers that support scroll-driven animations, and never when the
+   visitor asked for reduced motion. Transform only, so nothing is ever
+   rendered semi-transparent (keeps contrast checks honest). */
+@keyframes reveal-up {
+  from {
+    transform: translateY(28px) scale(0.98);
+  }
+  to {
+    transform: none;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
 /* ─── Reduced motion ────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   *,
