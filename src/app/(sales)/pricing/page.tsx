@@ -5,11 +5,11 @@ import { Container } from "@/components/site/Container";
 import { JsonLd } from "@/components/site/JsonLd";
 import { LineButton } from "@/components/site/LineButton";
 import { faqs } from "@/data/faq";
-import { clinicBundle, clinicSubscription, formatBaht, getPriceRow, maintenancePlans, pricingTerms } from "@/data/pricing";
+import { clinicSubscription, formatBaht, lowestPrice, maintenancePlans, pricingTerms } from "@/data/pricing";
 
 export const metadata: Metadata = {
   // Derived so the title cannot drift from the price table.
-  title: `ราคารับทำเว็บไซต์และระบบนัดหมายคลินิก เริ่มต้น ${formatBaht(getPriceRow("website").prices.starter)} บาท`,
+  title: `ราคารับทำเว็บไซต์และระบบนัดหมายคลินิก เริ่มต้น ${formatBaht(lowestPrice())} บาท`,
   description: "ตารางราคารับทำเว็บไซต์ ร้านค้าออนไลน์ ระบบหลังบ้าน ระบบนัดหมายคลินิก บอท LINE และแอปมือถือ พร้อมค่าดูแลรายเดือนและเงื่อนไขชัดเจน",
   alternates: { canonical: "/pricing" },
 };
@@ -28,13 +28,9 @@ export default function PricingPage() {
       <p className="mt-3 text-ink-dim">ราคาเป็นบาท ยังไม่รวม VAT</p>
       <div className="mt-8"><PriceTable /></div>
 
-      <section className="mt-10 rounded-xl border-2 border-accent bg-surface p-6">
-        <h2 className="text-xl font-bold">แพ็กเกจรวมสำหรับคลินิก: เว็บ + ระบบนัดหมาย + LINE อัตโนมัติ</h2>
-        <p className="mt-2">{formatBaht(clinicBundle.from)}-{formatBaht(clinicBundle.to)} บาท พร้อมนัดเจอหน้ากันที่โคราช</p>
-        <p className="mt-2 text-ink-dim">
-          หรือจ่ายแบบรายเดือนสำหรับระบบคลินิก ค่าติดตั้ง {formatBaht(clinicSubscription.setup)} บาท และเดือนละ {formatBaht(clinicSubscription.monthly)} บาท
-        </p>
-      </section>
+      <p className="mt-6 text-ink-dim">
+        ระบบนัดหมายคลินิกเลือกจ่ายแบบรายเดือนได้ ค่าติดตั้ง {formatBaht(clinicSubscription.setup)} บาท และเดือนละ {formatBaht(clinicSubscription.monthly)} บาท
+      </p>
 
       <section className="mt-10">
         <h2 className="text-xl font-bold">ค่าดูแลรายเดือน</h2>
@@ -58,7 +54,7 @@ export default function PricingPage() {
       <section className="mt-10 rounded-xl bg-panel p-6">
         <h2 className="text-xl font-bold">งานแบบไหนที่ผมไม่ใช่คนที่เหมาะ</h2>
         <p className="mt-2 text-ink-dim">
-          ถ้างบต่ำกว่า {formatBaht(getPriceRow("website").prices.starter)} บาท หรือต้องการคนยิงแอด Facebook ผมไม่รับ และจะบอกตรงๆ แทนการรับแล้วทำได้ไม่ดี
+          ถ้าต้องการคนยิงแอด Facebook ผมไม่รับ และจะบอกตรงๆ แทนการรับแล้วทำได้ไม่ดี
         </p>
       </section>
 

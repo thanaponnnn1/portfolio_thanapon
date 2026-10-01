@@ -25,7 +25,7 @@ export default function ServicesPage() {
             <p className="mt-3 text-lg">{service.lead}</p>
             <ul className="mt-4 list-disc space-y-1 pl-6">{service.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
             {service.note ? <p className="mt-4 rounded-lg bg-panel p-4 text-ink-dim">{service.note}</p> : null}
-            <p className="mt-4 font-bold">เริ่มต้น {formatBaht(getPriceRow(service.priceFrom).prices.starter)} บาท</p>
+            <p className="mt-4 font-bold">เริ่มต้น {formatBaht(getPriceRow(service.priceFrom).price)} บาท</p>
             <div className="mt-4 flex flex-wrap items-center gap-4">
               {proofs.map((study) => (
                 <Link key={study.slug} href={`/work/${study.slug}`} className="font-semibold text-accent underline underline-offset-4">{study.linkText}</Link>

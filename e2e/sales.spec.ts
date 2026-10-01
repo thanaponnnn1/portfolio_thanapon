@@ -28,7 +28,13 @@ test("home answers the five questions in order (spec §1)", async ({ page }) => 
   expect([...tops].sort((a, b) => a - b)).toEqual(tops);
 
   // Prices are on the home page, no click needed (spec §10).
-  for (const price of ["30,000", "60,000", "120,000", "250,000"]) await expect(page.locator("#prices")).toContainText(price);
+  for (const price of ["10,000", "30,000", "20,000"]) await expect(page.locator("#prices")).toContainText(price);
+  await expect(page.locator("#prices dd")).toHaveText([
+    "เริ่มต้น 10,000 บาท",
+    "เริ่มต้น 30,000 บาท",
+    "เริ่มต้น 30,000 บาท",
+    "เริ่มต้น 20,000 บาท",
+  ]);
   const cards = page.locator("#work a[href^='/work/']");
   await expect(cards.first()).toHaveAttribute("href", "/work/dental-clinic-website");
 });
@@ -58,11 +64,27 @@ test("unknown case slug is a 404", async ({ request }) => {
   expect((await request.get("/work/nope")).status()).toBe(404);
 });
 
-test("pricing shows the full table, terms and FAQ schema", async ({ page }) => {
+test("pricing shows one price per service, terms and FAQ schema", async ({ page }) => {
   await page.goto("/pricing");
   const table = page.getByRole("table");
-  for (const value of ["30,000", "70,000", "150,000+", "600,000+"]) await expect(table).toContainText(value);
-  await expect(page.getByText("แนะนำ").first()).toBeVisible();
+  const expected = [
+    ["เว็บไซต์", "10,000"],
+    ["ร้านค้าออนไลน์", "20,000"],
+    ["ระบบจัดการธุรกิจ", "30,000"],
+    ["ระบบนัดหมายคลินิก", "30,000"],
+    ["บอท LINE รับออเดอร์", "15,000"],
+    ["แอปมือถือ", "20,000"],
+  ];
+  await expect(table.getByRole("columnheader")).toHaveCount(2);
+  for (const [label, price] of expected) {
+    const row = table.getByRole("row").filter({ has: page.getByRole("rowheader", { name: label, exact: true }) });
+    await expect(row.getByRole("cell")).toHaveText(price);
+  }
+  await expect(page.getByText("แนะนำ")).toHaveCount(0);
+  await expect(table).not.toContainText("Starter");
+  await expect(table).not.toContainText("+");
+  await expect(page.getByText("150,000")).toHaveCount(0);
+  await expect(page.getByText("ระบบนัดหมายคลินิกเลือกจ่ายแบบรายเดือนได้ ค่าติดตั้ง 20,000 บาท")).toBeVisible();
   for (const term of ["มัดจำ 40% เริ่มงาน", "รับประกัน 90 วัน", "รับงานพร้อมกันไม่เกิน 2 โปรเจกต์"]) await expect(page.getByText(term, { exact: true })).toBeVisible();
   // Playwright's hasText ignores <script> content, and the layout also emits a
   // business ld+json, so read every script's textContent and count FAQPage.

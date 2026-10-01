@@ -22,7 +22,7 @@ GSAP ScrollTrigger, Lenis and Motion.
 | `/services` | The services and what each one starts at |
 | `/work` | Case studies index |
 | `/work/[slug]` | One case study: `dental-clinic-website`, `clinic-booking-system` (a ready-to-install demo, labelled as such), `used-car-dealer`, `online-store` |
-| `/pricing` | Price table, clinic bundle, maintenance plans, terms and FAQ |
+| `/pricing` | Price table (one starting price per service), clinic subscription option, maintenance plans, terms and FAQ |
 | `/contact` | LINE, phone, email and the lead form |
 | `/api/contact` | POST target for the lead form: pushes the lead to the owner's LINE and emails it; delivered if either lands |
 | `/cv` | English portfolio. `noindex` and **intentionally not linked** from any sales page, the sitemap or the footer |
@@ -82,7 +82,7 @@ a phone number or a case study changes in one place.
 | File | Contains |
 | --- | --- |
 | `business.ts` | Brand, phone, email, LINE ID and URL, opening hours, reply time. The single source for header, footer, contact page, JSON-LD and OG cards |
-| `pricing.ts` | The price table, clinic bundle, maintenance plans, terms and the "starting from" prices on the home page |
+| `pricing.ts` | The price table (one price per service), clinic subscription, maintenance plans, terms and the "starting from" prices on the home page |
 | `services.ts` | The service list on `/services` |
 | `cases.ts` | The case studies: problem, work, result, metrics (each with a source) and screenshots |
 | `faq.ts` | Questions and answers on `/pricing`, also emitted as FAQPage JSON-LD |

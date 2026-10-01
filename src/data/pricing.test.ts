@@ -2,17 +2,34 @@ import { describe, expect, it } from "vitest";
 import {
   clinicSubscription, formatBaht, getPriceRow, homeStartingPrices, maintenancePlans, priceRangeLabel, priceRows, pricingTerms,
 } from "./pricing";
+import * as pricing from "./pricing";
 
-describe("pricing matches docs/sales-website-plan.md §6", () => {
-  it("has the six service rows with the agreed prices", () => {
-    expect(priceRows.map((row) => [row.id, row.prices.starter, row.prices.standard, row.prices.pro])).toEqual([
-      ["website", 30000, 70000, 150000],
-      ["online-store", 80000, 150000, 250000],
-      ["business-system", 60000, 150000, 280000],
-      ["clinic-booking", 120000, 200000, 400000],
-      ["line-bot", 35000, 60000, 80000],
-      ["mobile-app", 250000, 400000, 600000],
+// One price per service, set directly by the owner on 2026-10-01. This replaces the
+// 3-tier table in docs/sales-website-plan.md §6.
+// The "never quote below 30,000" floor from spec §13 was intentionally dropped by the
+// owner on 2026-10-01, so there is deliberately no floor test here.
+describe("pricing: one price per service (owner decision 2026-10-01)", () => {
+  it("has the six service rows with the agreed single prices", () => {
+    expect(priceRows.map((row) => [row.id, row.label, row.price])).toEqual([
+      ["website", "เว็บไซต์", 10000],
+      ["online-store", "ร้านค้าออนไลน์", 20000],
+      ["business-system", "ระบบจัดการธุรกิจ", 30000],
+      ["clinic-booking", "ระบบนัดหมายคลินิก", 30000],
+      ["line-bot", "บอท LINE รับออเดอร์", 15000],
+      ["mobile-app", "แอปมือถือ", 20000],
     ]);
+  });
+
+  it("no longer exposes tiers or the clinic bundle", () => {
+    for (const name of ["tiers", "tierLabels", "recommendedTier", "tierIncludes", "clinicBundle"]) {
+      expect(name in pricing).toBe(false);
+    }
+    for (const row of priceRows) expect(row).not.toHaveProperty("prices");
+  });
+
+  it("looks a row up by service id", () => {
+    expect(getPriceRow("clinic-booking").price).toBe(30000);
+    expect(() => getPriceRow("nope" as never)).toThrow();
   });
 
   it("has the maintenance plans and the clinic subscription option", () => {
@@ -28,17 +45,14 @@ describe("pricing matches docs/sales-website-plan.md §6", () => {
     expect(pricingTerms.join(" ")).toContain("ไม่เกิน 2 โปรเจกต์");
   });
 
-  it("derives the home page starting prices from the Starter column (user decision 2026-09-25)", () => {
-    for (const item of homeStartingPrices) expect(item.from).toBe(getPriceRow(item.serviceId).prices.starter);
-    expect(homeStartingPrices.map((item) => item.from)).toEqual([30000, 60000, 120000, 250000]);
-  });
-
-  it("never quotes below the 30,000 floor (spec §13)", () => {
-    for (const row of priceRows) expect(row.prices.starter).toBeGreaterThanOrEqual(30000);
+  it("derives the home page starting prices from each service price", () => {
+    for (const item of homeStartingPrices) expect(item.from).toBe(getPriceRow(item.serviceId).price);
+    expect(homeStartingPrices.map((item) => item.from)).toEqual([10000, 30000, 30000, 20000]);
+    expect(homeStartingPrices.map((item) => item.serviceId)).toEqual(["website", "business-system", "clinic-booking", "mobile-app"]);
   });
 
   it("formats baht the way Thai owners read it", () => {
     expect(formatBaht(150000)).toBe("150,000");
-    expect(priceRangeLabel()).toBe("฿30,000-฿600,000");
+    expect(priceRangeLabel()).toBe("฿10,000-฿30,000");
   });
 });
