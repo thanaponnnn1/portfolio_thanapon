@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
-import { profile } from "@/data/profile";
+import { formatLeadText, parseLead } from "@/lib/lead";
+import { sendLeadEmail } from "@/lib/notify/email";
+import { pushToOwner } from "@/lib/notify/line";
 
 const MAX_PER_WINDOW = 3;
 const WINDOW_MS = 10 * 60 * 1000;
@@ -25,84 +27,34 @@ function rateLimited(key: string) {
   return false;
 }
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
 export async function POST(request: Request) {
-  let body: Record<string, unknown>;
-
+  let body: unknown;
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
+    return NextResponse.json({ error: "ข้อมูลไม่ถูกต้อง" }, { status: 400 });
   }
 
-  const name = String(body.name ?? "").trim();
-  const email = String(body.email ?? "").trim();
-  const message = String(body.message ?? "").trim();
-  const honeypot = String(body.company ?? "").trim();
-
   // Bots fill every field they find; humans never see this one.
-  if (honeypot) {
+  if (String((body as Record<string, unknown>)?.company ?? "").trim()) {
     return NextResponse.json({ ok: true }, { status: 200 });
   }
 
-  if (name.length < 2 || name.length > 100) {
-    return NextResponse.json({ error: "Please enter your name." }, { status: 400 });
-  }
-  if (!EMAIL_PATTERN.test(email) || email.length > 200) {
-    return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
-  }
-  if (message.length < 10 || message.length > 5000) {
-    return NextResponse.json(
-      { error: "Message must be between 10 and 5000 characters." },
-      { status: 400 },
-    );
-  }
+  const parsed = parseLead(body);
+  if (!parsed.ok) return NextResponse.json({ error: parsed.error }, { status: 400 });
 
-  const forwarded = request.headers.get("x-forwarded-for") ?? "";
-  const ip = forwarded.split(",")[0]?.trim() || "unknown";
-
+  const ip = (request.headers.get("x-forwarded-for") ?? "").split(",")[0]?.trim() || "unknown";
   if (rateLimited(ip)) {
-    return NextResponse.json(
-      { error: "Too many messages. Please try again later." },
-      { status: 429 },
-    );
+    return NextResponse.json({ error: "ส่งถี่เกินไป ลองใหม่ภายหลัง หรือทัก LINE แทน" }, { status: 429 });
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO_EMAIL ?? profile.email;
-  const from = process.env.CONTACT_FROM_EMAIL;
+  // LINE is the channel the owner actually watches (spec §7); email is the
+  // backup. The lead counts as delivered if either one lands.
+  const results = await Promise.all([pushToOwner(formatLeadText(parsed.lead)), sendLeadEmail(parsed.lead)]);
 
-  // Deployed without mail credentials: say so explicitly so the client can
-  // offer the mailto fallback rather than pretending the message was sent.
-  if (!apiKey || !from) {
-    return NextResponse.json(
-      { code: "not_configured", error: "Email delivery is not configured on this deployment." },
-      { status: 503 },
-    );
+  if (results.includes("sent")) return NextResponse.json({ ok: true }, { status: 200 });
+  if (results.every((result) => result === "not_configured")) {
+    return NextResponse.json({ code: "not_configured", error: "ยังไม่ได้ตั้งค่าการส่งข้อความ" }, { status: 503 });
   }
-
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from,
-      to: [to],
-      reply_to: email,
-      subject: `Portfolio contact from ${name}`,
-      text: `From: ${name} <${email}>\n\n${message}`,
-    }),
-  });
-
-  if (!response.ok) {
-    // Never surface the provider's response body — it can contain the key id
-    // and other deployment detail.
-    console.error("Resend rejected the message", response.status, await response.text());
-    return NextResponse.json({ error: "Could not send the message." }, { status: 502 });
-  }
-
-  return NextResponse.json({ ok: true }, { status: 200 });
+  return NextResponse.json({ error: "ส่งไม่สำเร็จ ลองทัก LINE แทน" }, { status: 502 });
 }

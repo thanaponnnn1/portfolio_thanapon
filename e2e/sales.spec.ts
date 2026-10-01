@@ -77,3 +77,12 @@ test("services has one anchored section per keyword with a price", async ({ page
     await expect(page.locator(`#${id}`)).toContainText("เริ่มต้น");
   }
 });
+
+test("contact form submits and confirms", async ({ page }) => {
+  await page.route("**/api/contact", (route) => route.fulfill({ status: 200, json: { ok: true } }));
+  await page.goto("/contact");
+  await page.getByLabel("ชื่อ", { exact: true }).fill("หมอเอ");
+  await page.getByLabel("เบอร์โทร LINE ID หรืออีเมล").fill("0812345678");
+  await page.getByRole("button", { name: "ส่งข้อความ" }).click();
+  await expect(page.getByRole("status")).toContainText("ได้รับข้อความแล้ว");
+});
