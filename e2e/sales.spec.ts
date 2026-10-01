@@ -86,3 +86,19 @@ test("contact form submits and confirms", async ({ page }) => {
   await page.getByRole("button", { name: "ส่งข้อความ" }).click();
   await expect(page.getByRole("status")).toContainText("ได้รับข้อความแล้ว");
 });
+
+const SALES_ROUTES = ["/", "/services", "/work", "/pricing", "/contact", "/work/dental-clinic-website"];
+
+for (const route of SALES_ROUTES) {
+  test(`${route} has Thai title, description, canonical and an OG image`, async ({ page, request }) => {
+    await page.goto(route);
+    expect(await page.title()).toMatch(/[฀-๿]/);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /[฀-๿]/);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /.+/);
+    const og = await page.locator('meta[property="og:image"]').getAttribute("content");
+    expect(og).toBeTruthy();
+    const image = await request.get(new URL(og!).pathname);
+    expect(image.status()).toBe(200);
+    expect(image.headers()["content-type"]).toBe("image/png");
+  });
+}

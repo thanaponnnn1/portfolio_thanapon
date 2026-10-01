@@ -4,6 +4,7 @@ import { JsonLd } from "@/components/site/JsonLd";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { business } from "@/data/business";
+import { priceRangeLabel } from "@/data/pricing";
 import { siteUrl } from "@/lib/site";
 
 const businessJsonLd = {
@@ -12,6 +13,7 @@ const businessJsonLd = {
   name: business.brand,
   url: siteUrl,
   image: `${siteUrl}${business.avatar}`,
+  priceRange: priceRangeLabel(),
   telephone: "+66630326643",
   email: business.email,
   areaServed: { "@type": "AdministrativeArea", name: business.province },
