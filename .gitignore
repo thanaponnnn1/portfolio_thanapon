@@ -42,3 +42,6 @@ yarn-error.log*
 # test tooling
 /test-results/
 /playwright-report/
+
+# reference videos for study, not ours to publish
+docs/ref/

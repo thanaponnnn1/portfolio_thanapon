@@ -13,14 +13,13 @@ export const business = {
   phoneDisplay: "063-032-6643",
   phoneHref: "tel:+66630326643",
   email: "wwe12xx@gmail.com",
-  // Personal account until the LINE OA is opened. When it is: set the "@id",
-  // its lin.ee URL, and flip lineIsOfficial so links pre-fill messages.
+  // Personal account, owner's choice 2026-12-18. lineUrl is what its QR (public/assets/IMG_9363.png) encodes.
   lineId: "thanapon5678",
-  lineUrl: "https://line.me/ti/p/~thanapon5678",
+  lineUrl: "https://line.me/ti/p/IlxIO2bupJ",
   lineIsOfficial: false,
   hours: "9:00-18:00",
   replyWithin: "2 ชั่วโมง",
-  heroProof: "เคยทำให้คลินิกทันตกรรม เต็นท์รถมือสอง และร้านอาหารออนไลน์ ดูผลงานได้ทุกชิ้น",
+  heroProof: "เคยทำให้คลินิกทันตกรรม เต็นท์รถมือสอง ร้านอาหารออนไลน์ และบริษัทตรวจบ้าน ดูผลงานได้ทุกชิ้น",
   avatar: "/images/profile.jpg",
   testimonial: "", // I-13, optional; the Trust block hides itself when empty
 } as const;

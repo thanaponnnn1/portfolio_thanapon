@@ -36,7 +36,7 @@ test("home answers the five questions in order (spec §1)", async ({ page }) => 
     "เริ่มต้น 20,000 บาท",
   ]);
   const cards = page.locator("#work a[href^='/work/']");
-  await expect(cards.first()).toHaveAttribute("href", "/work/dental-clinic-website");
+  await expect(cards.first()).toHaveAttribute("href", "/work/home-inspection-report");
 });
 
 test("every published case page follows the spec §5 structure", async ({ page }) => {

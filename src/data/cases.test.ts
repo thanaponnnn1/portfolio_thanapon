@@ -4,9 +4,9 @@ import { join } from "node:path";
 import { caseStudies, featuredCases, publishedCases } from "./cases";
 
 describe("case studies follow spec §5", () => {
-  it("features the four agreed cases in the agreed order (user decision 2026-09-25)", () => {
+  it("features the agreed cases in the agreed order (user decision 2026-12-18)", () => {
     expect(featuredCases.map((c) => c.slug)).toEqual([
-      "dental-clinic-website", "clinic-booking-system", "used-car-dealer", "online-store",
+      "home-inspection-report", "dental-clinic-website", "clinic-booking-system", "used-car-dealer", "online-store",
     ]);
   });
 

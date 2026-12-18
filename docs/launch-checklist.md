@@ -28,4 +28,5 @@ variables set.
 - [ ] **Domain verification.** Google Search Console and Bing Webmaster need the verification tag or DNS record from the owner's accounts.
 - [ ] **Thai spelling of the name.** `business.nameTh` is still `Thanapon Jianjoho` until the owner gives the Thai spelling.
 - [ ] **Case facts marked `// CONFIRM` in `src/data/cases.ts`.** Check them before launch: the dental clinic's review figures, and the used-car dealer and online-store client permissions (I-9).
+- [ ] **Home-inspection case permission.** Ask the inspection company before launch: the screenshots on `/work/home-inspection-report` show rooms of a real customer's house. The company name stays hidden until it agrees to be named (`business.clientName` in `src/data/cases.ts`).
 - [ ] **Real photo.** `/images/profile.jpg` is a placeholder until a real photo is supplied.

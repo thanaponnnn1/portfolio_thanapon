@@ -6,7 +6,7 @@ export type CaseMetric = { label: string; value: string; source: string };
 export type CaseStudy = {
   slug: string;
   published: boolean;
-  /** 1-4 = home page order; 0 = not featured. */
+  /** 1-5 = home page order; 0 = not featured. */
   featured: number;
   kind: "client" | "demo";
   hasBackOffice: boolean;
@@ -33,7 +33,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "dental-clinic-website",
     published: true,
-    featured: 1,
+    featured: 2,
     kind: "client",
     hasBackOffice: false, // content lives in data files; Colon_b has no admin UI
     title: "เว็บไซต์คลินิกทันตกรรมในโคราช ที่ Google ให้คะแนน SEO เต็ม 100",
@@ -73,7 +73,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "clinic-booking-system",
     published: true,
-    featured: 2,
+    featured: 3,
     kind: "demo", // cinic_system: demo brand "THNP Clinic", no real client, not deployed
     hasBackOffice: true,
     title: "ระบบนัดหมายคลินิกที่เตือนนัดและหาคนมาเสียบคิวว่างผ่าน LINE ให้เอง",
@@ -109,7 +109,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "used-car-dealer",
     published: true,
-    featured: 3,
+    featured: 4,
     kind: "client", // CONFIRM via I-9
     hasBackOffice: true,
     title: "เว็บเต็นท์รถมือสองพร้อมหลังบ้าน ร้านลงรถ แก้ราคา และดูรายชื่อคนสนใจได้เอง",
@@ -133,7 +133,7 @@ export const caseStudies: CaseStudy[] = [
     images: [
       { src: img("used-car-dealer", "car-list.webp"), side: "front", alt: "หน้ารวมรถพร้อมช่องค้นหาและตัวกรอง", caption: "ค้นด้วยคำที่ลูกค้าพิมพ์จริง ไม่ต้องสะกดชื่อรุ่นให้ถูก" },
       { src: img("used-car-dealer", "car-detail-loan.webp"), side: "front", alt: "หน้ารายละเอียดรถพร้อมเครื่องคำนวณค่างวด", caption: "ลูกค้าเห็นค่างวดเองก่อนทัก คำถามที่มาถึงร้านจึงเป็นคนที่พร้อมซื้อ" },
-      { src: img("used-car-dealer", "admin-dashboard.webp"), side: "back", alt: "หน้าแดชบอร์ดหลังบ้านเต็นท์รถ", caption: "หลังบ้านสรุปรถในเต็นท์และคนที่ติดต่อเข้ามา" },
+      { src: img("used-car-dealer", "admin-dashboard.webp"), side: "back", alt: "หน้าแดชบอร์ดหลังบ้านเต็นท์รถ", caption: "หลังบ้านสรุปรถในเต็นท์และคนที่ติดต่อเข้ามา (ข้อมูลตัวอย่าง)" },
       { src: img("used-car-dealer", "admin-car-edit.webp"), side: "back", alt: "หน้าแก้ไขข้อมูลรถและอัปโหลดรูป", caption: "ลงรถคันใหม่และอัปรูปได้เอง ไม่ต้องรอโปรแกรมเมอร์" },
     ],
     seo: {
@@ -144,7 +144,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "online-store",
     published: true,
-    featured: 4,
+    featured: 5,
     kind: "client", // CONFIRM via I-9
     hasBackOffice: true,
     title: "ร้านค้าออนไลน์พร้อมหลังบ้าน ลูกค้าจ่ายด้วย QR พร้อมเพย์ เจ้าของดูยอดขายได้ในหน้าเดียว",
@@ -175,6 +175,45 @@ export const caseStudies: CaseStudy[] = [
     seo: {
       title: "ผลงานรับทำร้านค้าออนไลน์พร้อมระบบหลังบ้าน",
       description: "ร้านค้าออนไลน์รับจ่าย QR พร้อมเพย์ คูปอง ค่าส่งตามพื้นที่ และหลังบ้านดูยอดขาย ออเดอร์ และสต็อกได้ในหน้าเดียว",
+    },
+  },
+  {
+    slug: "home-inspection-report",
+    published: true,
+    featured: 1,
+    kind: "client", // QA_project PLAN.md §1; live since 28 Nov 2569 (specs/accounts-branches-activity-log.md)
+    hasBackOffice: true,
+    title: "ระบบทำเล่มรายงานตรวจบ้าน ใส่รูป ตีกรอบจุดที่ต้องแก้ แล้วออกเป็น Excel และ PDF ได้จากหน้าเดียว",
+    cardTitle: "ระบบรายงานตรวจบ้านก่อนโอน",
+    cardResult: "อัปโหลดรูปทั้งโฟลเดอร์ ระบบแยกห้องและสร้างรายการให้เอง",
+    linkText: "ดูเคสระบบรายงานตรวจบ้านก่อนโอน",
+    // CONFIRM: add clientName once the owner has the client's permission to show it
+    business: { type: "บริษัทตรวจบ้านก่อนโอน 4 สาขา" },
+    problem:
+      "ทีมทำเล่มรายงานใน Excel ต้องกดใส่รูปทีละรูป เล่มหนึ่งมีเกือบ 300 รูป พอเปิดไฟล์บนเครื่องอื่นรูปก็หาย แล้วยังต้องพิมพ์เป็น PDF ทีละช่วงมารวมกับปกเอง", // PLAN.md §1, §2.4 (291 items)
+    work: [
+      "ลากโฟลเดอร์รูปเข้ามาทีเดียว ระบบแยกตามห้องและสร้างรายการให้ครบทุกรูป",
+      "ตีกรอบบนรูปได้ในเว็บ แล้วพิมพ์คำสั้นๆ ให้ระบบดึงข้อความมาตรฐานมาใส่ ไม่ต้องจำโค้ดกว่า 300 ตัว", // PLAN.md §1, §2.1
+      "ตรวจรอบ 2 ต่อจากรอบแรกได้เลย ติ๊กว่าข้อไหนแก้แล้ว ระบบนับยอดให้",
+      "ออกไฟล์ Excel ตามแบบเดิมของทีม หรือสร้าง PDF ทั้งเล่มพร้อมปก",
+      "แต่ละสาขาเห็นเฉพาะงานของตัวเอง ผู้บริหารเห็นทุกสาขา และย้อนดูได้ว่าใครทำอะไร", // specs/accounts-branches-activity-log.md §1-2
+    ],
+    result:
+      "สิ่งที่เปลี่ยน: ทีมทำเล่มจบได้ในเว็บ ตั้งแต่ใส่รูปจนได้ PDF ไม่ต้องวางรูปทีละรูปและไม่ต้องรวมไฟล์เอง",
+    metrics: [
+      { label: "เวลาสร้าง PDF 48 หน้า", value: "39 วินาที", source: "ทดสอบกับเคส 322 รายการ บนเครื่องพัฒนา 4 พ.ย. 2569" }, // PLAN.md §6
+    ],
+    // Shot from an empty throwaway database with made-up customers. NEVER capture the real one: it holds
+    // home owners' names and addresses. Photos show empty rooms only, and the client's name is hidden.
+    images: [
+      { src: img("home-inspection-report", "report-rows.webp"), side: "back", alt: "หน้ารายการจุดที่ต้องแก้ แยกตามห้องพร้อมรูปที่ตีกรอบแล้ว", caption: "รายการแยกตามห้อง แถบด้านบนบอกว่าเหลืออีกกี่รูปที่ยังไม่ได้ทำ (ข้อมูลตัวอย่าง)" },
+      { src: img("home-inspection-report", "annotate.webp"), side: "back", alt: "หน้าตีกรอบแดงบนรูปห้องน้ำ", caption: "ตีกรอบบนรูปได้เลย เส้นบันทึกเอง ไม่ต้องเปิดโปรแกรมแต่งรูป (ข้อมูลตัวอย่าง)" },
+      { src: img("home-inspection-report", "round-two.webp"), side: "back", alt: "หน้าตรวจรอบ 2 พร้อมปุ่มแก้แล้วและยังไม่แก้", caption: "รอบ 2 ติ๊กทีละข้อว่าแก้แล้วหรือยัง ยอดรวมขึ้นให้ทันที (ข้อมูลตัวอย่าง)" },
+      { src: img("home-inspection-report", "cases.webp"), side: "back", alt: "หน้ารวมเคสตรวจบ้านทั้งหมด", caption: "เห็นทุกบ้านในหน้าเดียวว่าตรวจถึงรอบไหนแล้ว (ข้อมูลตัวอย่าง)" },
+    ],
+    seo: {
+      title: "ผลงานรับทำระบบรายงานตรวจบ้าน ออก Excel และ PDF",
+      description: "ระบบทำรายงานตรวจบ้านก่อนโอน อัปโหลดรูปทั้งโฟลเดอร์ ตีกรอบจุดที่ต้องแก้ ตรวจรอบ 2 และออกเล่ม Excel กับ PDF ได้ในเว็บ",
     },
   },
 ];

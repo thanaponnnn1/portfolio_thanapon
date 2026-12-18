@@ -52,7 +52,7 @@ export const services: Service[] = [
       "ส่งออกข้อมูลเป็นไฟล์ Excel ได้ทุกเมื่อ",
     ],
     priceFrom: "business-system",
-    proofSlugs: ["online-store", "used-car-dealer"],
+    proofSlugs: ["online-store", "used-car-dealer", "home-inspection-report"],
   },
   {
     id: "line-bot",

@@ -10,6 +10,7 @@ const SALES_ROUTES = [
   "/work/clinic-booking-system",
   "/work/used-car-dealer",
   "/work/online-store",
+  "/work/home-inspection-report",
 ];
 
 for (const route of SALES_ROUTES) {
