@@ -22,7 +22,7 @@ variables set.
 ## Owner to-dos (things only the owner can supply)
 
 - [ ] **LINE Messaging API.** The OA `@961kmaol` is open, but the Messaging API is not enabled. Enable it, then put `LINE_CHANNEL_ACCESS_TOKEN` and `LINE_OWNER_USER_ID` in the Vercel environment (never in the repo or in chat). Until then, form leads are not pushed to LINE. Add the OA as a friend from the owner's own LINE account first, or the push has nowhere to go.
-- [ ] **Domain.** `.env.example` has `https://thnp.make.web.com`, which as written is a subdomain of `web.com`, not a domain of its own. Confirm the real domain, then set `NEXT_PUBLIC_SITE_URL`. Until it is set, OG tags, `robots.txt` and the sitemap use the Vercel URL.
+- [ ] **Domain.** `thnpmakeweb.tech` (registered at Hostinger, chosen 2026-12-18). It is attached to the Vercel project with `www` as the primary host, and the Hostinger DNS points at Vercel. Still to do: set `NEXT_PUBLIC_SITE_URL=https://www.thnpmakeweb.tech` for Production and redeploy. Until it is set, OG tags, `robots.txt` and the sitemap use the Vercel URL.
 - [ ] **Umami.** Create a website in Umami Cloud and set `NEXT_PUBLIC_UMAMI_WEBSITE_ID`. Analytics is off until then. Only `line-click` and `contact-submit` are tracked.
 - [ ] **Email fallback (optional).** `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` (a domain verified with Resend). `CONTACT_TO_EMAIL` defaults to `business.email`.
 - [ ] **Domain verification.** Google Search Console and Bing Webmaster need the verification tag or DNS record from the owner's accounts.
