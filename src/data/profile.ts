@@ -7,6 +7,7 @@ export const profile = {
   tagline: "I build scalable, maintainable backend systems.",
   summary:
     "Backend Developer specializing in Node.js and TypeScript. Experienced in designing RESTful APIs, database architecture, authentication systems, and cloud-based backend services. Interested in building scalable and maintainable backend systems.",
+  openToWork: true,
   location: "Nakhon Ratchasima, Thailand",
   email: "thanapon.ji@kkumail.com",
   phone: "063-032-6643",

@@ -27,7 +27,8 @@ export default function CvLayout({ children }: { children: React.ReactNode }) {
     <div
       lang="en"
       className={cn(
-        "theme-cyber min-h-svh bg-background font-sans text-ink antialiased",
+        // isolate: keeps the sections' -z-10 backdrops above this opaque background.
+        "theme-cyber isolate min-h-svh bg-background font-sans text-ink antialiased",
         spaceGrotesk.variable,
         inter.variable,
         jetbrainsMono.variable,

@@ -36,7 +36,10 @@
 
 /* The /cv page keeps the original Dark Cyber look. Tailwind utilities read
    these as CSS variables, so re-declaring them on a wrapper re-themes every
-   component inside it without touching the components. */
+   component inside it without touching the components. The root is included
+   because the page scrollbar and overscroll area are painted outside the
+   wrapper. */
+:root:has(.theme-cyber),
 .theme-cyber {
   --color-background: #05060a;
   --color-surface: #080b12;
