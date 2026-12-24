@@ -1,16 +1,15 @@
-import type { ServiceId } from "./pricing";
+import { clipPackages, type ClipPackage, type ServiceId } from "./pricing";
 
 export type Service = {
   /** Also the #anchor the footer links to. */
-  id: "clinic-website" | "booking-system" | "back-office" | "line-bot" | "mobile-app";
+  id: "clinic-website" | "booking-system" | "back-office" | "line-bot" | "mobile-app" | "ai-clips";
   /** H2 carries the target keyword (spec §7 SEO list). */
   heading: string;
   lead: string;
   bullets: string[];
-  priceFrom: ServiceId;
   proofSlugs: string[];
   note?: string;
-};
+} & ({ priceFrom: ServiceId } | { packages: ClipPackage[] });
 
 export const services: Service[] = [
   {
@@ -74,5 +73,18 @@ export const services: Service[] = [
     bullets: ["เมนูและตะกร้าสินค้าในแอป", "ระบบสะสมแต้มและแลกของรางวัล", "ใช้ได้ทั้ง iPhone และ Android จากโค้ดชุดเดียว"],
     priceFrom: "mobile-app",
     proofSlugs: [], // coffee app case is not published yet (see Follow-ups)
+  },
+  {
+    id: "ai-clips",
+    heading: "รับทำคลิป AI สำหรับร้านค้าและธุรกิจ",
+    lead: "มีเรื่องอยากเล่าแต่ไม่อยากออกกล้อง ผมทำเป็นคลิปแนวตั้งให้ อยากได้แนวไหนทักมาคุยกันก่อนได้",
+    bullets: [
+      "คุยแนวเรื่องกันก่อนเริ่มทำ",
+      "ภาพและเสียงพากย์ไทยสร้างด้วย AI ไม่ต้องถ่ายเอง",
+      "ไฟล์แนวตั้ง ใช้ลง TikTok, Facebook Reels และ Instagram Reels ได้",
+      "มีเรื่องเล่าหลายตอน ทำเป็นซีรีส์ที่แต่ละตอนต่อกันได้",
+    ],
+    packages: clipPackages,
+    proofSlugs: [],
   },
 ];

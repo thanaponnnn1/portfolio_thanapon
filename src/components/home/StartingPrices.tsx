@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, CalendarCheck, Globe, LayoutDashboard, Smartphone } from "lucide-react";
+import { ArrowRight, CalendarCheck, Clapperboard, Globe, LayoutDashboard, Smartphone } from "lucide-react";
 import { Container } from "@/components/site/Container";
 import { SectionTitle } from "@/components/site/SectionTitle";
-import { formatBaht, homeStartingPrices } from "@/data/pricing";
+import { clipPackages, formatBaht, homeStartingPrices } from "@/data/pricing";
 
 const icons = {
   website: Globe,
@@ -38,6 +38,21 @@ export function StartingPrices() {
             );
           })}
         </dl>
+        <Link
+          href="/services#ai-clips"
+          className="reveal group mt-5 flex flex-wrap items-center gap-4 rounded-3xl border border-line bg-surface p-6 shadow-soft transition duration-300 hover:border-accent/30 hover:shadow-lift"
+        >
+          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-accent/10 text-accent">
+            <Clapperboard className="size-6" aria-hidden />
+          </span>
+          <span className="flex-1 basis-60">
+            <span className="block text-lg font-bold">รับทำคลิป AI ด้วย</span>
+            <span className="text-ink-dim">
+              {clipPackages.map((item) => `${item.label} ${formatBaht(item.price)} บาท`).join(" · ")} · คุยแนวกันก่อนได้
+            </span>
+          </span>
+          <ArrowRight className="size-5 shrink-0 text-accent transition-transform group-hover:translate-x-0.5" aria-hidden />
+        </Link>
         <Link
           href="/pricing"
           className="group mt-10 inline-flex min-h-11 items-center gap-1.5 font-semibold text-accent underline decoration-accent/30 underline-offset-4 transition hover:decoration-accent"

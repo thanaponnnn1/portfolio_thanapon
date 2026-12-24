@@ -11,7 +11,8 @@ next-env.d.ts
 
 # production
 dist/
-
+screenshots/
+frontend-audit
 # misc
 .DS_Store
 *.pem

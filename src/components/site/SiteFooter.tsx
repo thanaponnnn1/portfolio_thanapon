@@ -8,6 +8,7 @@ const seoLinks = [
   { href: "/services#clinic-website", label: "รับทำเว็บคลินิก โคราช" },
   { href: "/services#booking-system", label: "ระบบนัดหมายคลินิกผ่าน LINE" },
   { href: "/services#back-office", label: "รับทำระบบหลังบ้าน" },
+  { href: "/services#ai-clips", label: "รับทำคลิป AI" },
   { href: "/pricing", label: "ราคารับทำเว็บไซต์" },
   { href: "/work/dental-clinic-website", label: "ผลงานเว็บคลินิกทันตกรรม โคราช" },
 ] as const;

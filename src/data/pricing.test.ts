@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  clinicSubscription, formatBaht, getPriceRow, homeStartingPrices, maintenancePlans, priceRangeLabel, priceRows, pricingTerms,
+  clinicSubscription, clipPackages, formatBaht, lowestPrice, getPriceRow, homeStartingPrices, maintenancePlans, priceRangeLabel, priceRows, pricingTerms,
 } from "./pricing";
 import * as pricing from "./pricing";
 
@@ -37,6 +37,11 @@ describe("pricing: one price per service (owner decision 2026-10-01)", () => {
       ["Basic", 1500], ["Standard", 3500], ["Pro", 8900],
     ]);
     expect(clinicSubscription).toEqual({ setup: 20000, monthly: 3500 });
+  });
+
+  it("prices AI clips without lowering the website starting price (owner decision 2026-12-24)", () => {
+    expect(clipPackages.map((item) => [item.price, item.unit])).toEqual([[200, "คลิป"], [500, "ชุด"]]);
+    expect(lowestPrice()).toBe(10000);
   });
 
   it("lists the five terms", () => {

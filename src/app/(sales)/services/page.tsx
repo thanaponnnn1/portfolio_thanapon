@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Bot, CalendarCheck, Check, Globe, Info, LayoutDashboard, Smartphone } from "lucide-react";
+import { ArrowRight, Bot, CalendarCheck, Check, Clapperboard, Globe, Info, LayoutDashboard, Smartphone } from "lucide-react";
+import { ClipPrices } from "@/components/pricing/ClipPrices";
 import { Container } from "@/components/site/Container";
 import { LineButton } from "@/components/site/LineButton";
 import { PageHero } from "@/components/site/PageHero";
@@ -11,7 +12,7 @@ import { services, type Service } from "@/data/services";
 
 export const metadata: Metadata = {
   title: "รับทำเว็บไซต์ โคราช ระบบนัดหมายคลินิก และระบบหลังบ้าน",
-  description: "รับทำเว็บคลินิก ระบบนัดหมายและจองคิวผ่าน LINE ระบบหลังบ้าน บอท LINE รับออเดอร์ และแอปมือถือ สำหรับคลินิกและร้านค้าในโคราช",
+  description: "รับทำเว็บคลินิก ระบบนัดหมายและจองคิวผ่าน LINE ระบบหลังบ้าน บอท LINE รับออเดอร์ แอปมือถือ และคลิป AI สำหรับคลินิกและร้านค้าในโคราช",
   alternates: { canonical: "/services" },
 };
 
@@ -21,13 +22,14 @@ const icons: Record<Service["id"], typeof Globe> = {
   "back-office": LayoutDashboard,
   "line-bot": Bot,
   "mobile-app": Smartphone,
+  "ai-clips": Clapperboard,
 };
 
 export default function ServicesPage() {
   return (
     <>
       <PageHero eyebrow={`รับทำเว็บและระบบ · ${business.city}`} title="บริการ">
-        <p className="mt-4 max-w-2xl text-balance text-lg text-ink-dim">ผมไม่รับยิงแอด ทำเฉพาะเว็บ ระบบ และ SEO ที่ทำได้ดี</p>
+        <p className="mt-4 max-w-2xl text-balance text-lg text-ink-dim">ผมไม่รับยิงแอด ทำเฉพาะเว็บ ระบบ SEO และคลิป AI ที่ทำได้ดี</p>
       </PageHero>
       <Container className="space-y-8 py-14">
         {services.map((service) => {
@@ -66,9 +68,15 @@ export default function ServicesPage() {
                 </div>
                 <div className="relative flex flex-col justify-center gap-5 overflow-hidden border-t border-line bg-panel/70 p-6 sm:p-10 lg:border-l lg:border-t-0">
                   <div aria-hidden className="bg-dots pointer-events-none absolute inset-0 opacity-70" />
-                  <p className="relative text-ink-dim">
-                    เริ่มต้น <span className="text-4xl font-extrabold tracking-tight text-ink">{formatBaht(getPriceRow(service.priceFrom).price)}</span> บาท
-                  </p>
+                  {"packages" in service ? (
+                    <div className="relative">
+                      <ClipPrices packages={service.packages} />
+                    </div>
+                  ) : (
+                    <p className="relative text-ink-dim">
+                      เริ่มต้น <span className="text-4xl font-extrabold tracking-tight text-ink">{formatBaht(getPriceRow(service.priceFrom).price)}</span> บาท
+                    </p>
+                  )}
                   <div className="relative flex flex-col items-start gap-3">
                     {proofs.map((study) => (
                       <Link
@@ -80,7 +88,9 @@ export default function ServicesPage() {
                         <ArrowRight className="size-4 shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden />
                       </Link>
                     ))}
-                    <LineButton location={`service:${service.id}`} className="mt-1" />
+                    <LineButton location={`service:${service.id}`} className="mt-1">
+                      {"packages" in service ? "ทัก LINE คุยแนวคลิป" : undefined}
+                    </LineButton>
                   </div>
                 </div>
               </div>

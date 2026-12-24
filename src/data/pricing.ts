@@ -19,6 +19,15 @@ export function getPriceRow(id: ServiceId): PriceRow {
   return row;
 }
 
+export type ClipPackage = { label: string; price: number; unit: string; detail: string };
+
+// AI clip prices, set by the owner on 2026-12-24. Kept out of priceRows because
+// lowestPrice() feeds the "ราคารับทำเว็บไซต์ เริ่มต้น" title.
+export const clipPackages: ClipPackage[] = [
+  { label: "คลิปเดี่ยว", price: 200, unit: "คลิป", detail: "ยาว 60-75 วินาที" },
+  { label: "ซีรีส์ 6 ตอน", price: 500, unit: "ชุด", detail: "ตอนละประมาณ 25-30 วินาที" },
+];
+
 export const maintenancePlans = [
   { name: "Basic", monthly: 1500, includes: [] as string[] },
   { name: "Standard", monthly: 3500, includes: [] as string[] },
