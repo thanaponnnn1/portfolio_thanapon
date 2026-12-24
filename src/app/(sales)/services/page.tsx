@@ -5,6 +5,7 @@ import { ClipPrices } from "@/components/pricing/ClipPrices";
 import { Container } from "@/components/site/Container";
 import { LineButton } from "@/components/site/LineButton";
 import { PageHero } from "@/components/site/PageHero";
+import { ClipSamples } from "@/components/work/ClipSamples";
 import { business } from "@/data/business";
 import { getCase } from "@/data/cases";
 import { formatBaht, getPriceRow } from "@/data/pricing";
@@ -94,6 +95,12 @@ export default function ServicesPage() {
                   </div>
                 </div>
               </div>
+              {"packages" in service ? (
+                <div className="border-t border-line p-6 sm:p-10">
+                  <h3 className="mb-5 text-xl font-bold">ตัวอย่างคลิปที่ผมทำเอง</h3>
+                  <ClipSamples />
+                </div>
+              ) : null}
             </section>
           );
         })}
